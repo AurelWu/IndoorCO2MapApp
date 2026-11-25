@@ -234,10 +234,9 @@ namespace IndoorCO2MapAppV2.ViewModels
             $"Version {AppInfo.VersionString} ({AppInfo.BuildString})";
 
         /// <summary>
-        /// App languages as (culture code, button label). Labels are fixed here and must never
-        /// come from the resource files: someone who switched to a language they can't read has
-        /// to recognise their own language to switch back. A language in a non-Latin script gets
-        /// its label in that script (e.g. ("ja", "日本語")); existing ones stay as their codes.
+        /// App languages as (culture code, dropdown label). Labels are each language's own name,
+        /// fixed here and never taken from the resource files: someone who switched to a language
+        /// they can't read has to recognise their own language to switch back.
         /// </summary>
         /// <remarks>
         /// A getter, not a static field: the static <see cref="Instance"/> at the top of the class
@@ -246,15 +245,23 @@ namespace IndoorCO2MapAppV2.ViewModels
         /// </remarks>
         private static (string Code, string Label)[] AppLanguages =>
         [
-            ("en", "EN"),
-            ("de", "DE"),
-            ("fr", "FR"),
-            ("pt", "PT"),
-            ("es", "ES"),
+            ("en", "English"),
+            ("de", "Deutsch"),
+            ("fr", "Français"),
+            ("pt", "Português"),
+            ("es", "Español"),
+            ("pl", "Polski"),
             ("ja", "日本語"),
         ];
 
         public IReadOnlyList<string> LanguageOptions { get; } = AppLanguages.Select(l => l.Label).ToList();
+
+        // "🌐 Język · Language": the globe and the fixed English word keep the section findable
+        // for someone stuck in a language they can't read. English alone shows it only once.
+        public string LanguageSectionTitle =>
+            Localisation.SettingsSectionLanguage == "Language"
+                ? "🌐  Language"
+                : $"🌐  {Localisation.SettingsSectionLanguage} · Language";
 
         public string LanguageRestartHint => Localisation.SettingsLanguageRestartHint;
 

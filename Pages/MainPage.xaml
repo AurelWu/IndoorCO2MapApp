@@ -281,6 +281,9 @@
                         <Entry x:Name="FilterEntry"
                             Placeholder="{x:Static t:Localisation.MainMenuResultFilterPlaceholderText}"
                             Text="{Binding BuildingSearch.FilterText}"
+                            Keyboard="Text"
+                            IsTextPredictionEnabled="False"
+                            IsSpellCheckEnabled="False"
                             IsVisible="{Binding Settings.DisplayBuildingFilterInputField}" />
 
                     </VerticalStackLayout>

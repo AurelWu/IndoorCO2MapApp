@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="MonitorSelectionLabel" xml:space="preserve">
+    <value>Wybierz swój czujnik CO2</value>
+  </data>
+  <data name="ScanningStatusLabel" xml:space="preserve">
+    <value>Szukanie urządzeń...</value>
+  </data>
+  <data name="SearchRangeLabel" xml:space="preserve">
+    <value>Promień wyszukiwania: </value>
+  </data>
+  <data name="CurrentCOLevelsLabel" xml:space="preserve">
+    <value>Aktualne CO2: </value>
+  </data>
+  <data name="CO2LevelsLabel" xml:space="preserve">
+    <value>CO2: </value>
+  </data>
+  <data name="NoSensorFoundStatusLabel" xml:space="preserve">
+    <value>Nie znaleziono czujnika</value>
+  </data>
+  <data name="SearchBuildingButtonLabel_Ready" xml:space="preserve">
+    <value>Szukaj budynków</value>
+  </data>
+  <data name="SearchBuildingButtonLabel_Searching" xml:space="preserve">
+    <value>Pobieranie danych o lokalizacji...</value>
+  </data>
+  <data name="Sort_Alphabetical" xml:space="preserve">
+    <value>Alfabetycznie</value>
+  </data>
+  <data name="Sort_Distance" xml:space="preserve">
+    <value>Odległość</value>
+  </data>
+  <data name="RecordingLocationLabel" xml:space="preserve">
+    <value>Miejsce: </value>
+  </data>
+  <data name="CancelRecordingButton" xml:space="preserve">
+    <value>Anuluj pomiar</value>
+  </data>
+  <data name="RecordingNextUpdateLabel" xml:space="preserve">
+    <value>następna aktualizacja za:</value>
+  </data>
+  <data name="RecoveryAbortButton" xml:space="preserve">
+    <value>Przerwij automatyczne przywracanie</value>
+  </data>
+  <data name="RecoveryWaitingForInit" xml:space="preserve">
+    <value>Oczekiwanie na inicjalizację...</value>
+  </data>
+  <data name="RecoveryOpeningRecording" xml:space="preserve">
+    <value>Otwieranie pomiaru...</value>
+  </data>
+  <data name="RecoverySearchingWithTimeLeft" xml:space="preserve">
+    <value>Szukanie czujnika... pozostało {0}</value>
+  </data>
+  <data name="SubmitRecordingButton" xml:space="preserve">
+    <value>Wyślij pomiar</value>
+  </data>
+  <data name="SubmitRecordingButtonNeedData" xml:space="preserve">
+    <value>Do wysłania potrzeba 5 punktów pomiarowych</value>
+  </data>
+  <data name="UpdateInterval" xml:space="preserve">
+    <value>Interwał: </value>
+  </data>
+  <data name="HistoryExportDatabaseTitle" xml:space="preserve">
+    <value>Eksport do pliku</value>
+  </data>
+  <data name="HistoryExportDatabaseSuccess" xml:space="preserve">
+    <value>Eksport zakończony</value>
+  </data>
+  <data name="HistoryExportDatabaseFailure" xml:space="preserve">
+    <value>Eksport nie powiódł się</value>
+  </data>
+  <data name="HistoryImportDatabaseSuccessfulTitle" xml:space="preserve">
+    <value>Import zakończony</value>
+  </data>
+  <data name="HistoryImportDatabaseSuccessfulDescription" xml:space="preserve">
+    <value>Baza danych została zaimportowana. Uruchom ponownie aplikację, aby wczytać nową bazę danych.</value>
+  </data>
+  <data name="HistoryImportDatabaseFailureTitle" xml:space="preserve">
+    <value>Import nie powiódł się</value>
+  </data>
+  <data name="HistoryImportDatabaseFailureDescription" xml:space="preserve">
+    <value>Nie udało się zaimportować bazy danych. Spróbuj ponownie.</value>
+  </data>
+  <data name="RadioButtonLabelOpenDoorsWindows" xml:space="preserve">
+    <value>Otwarte drzwi / okna</value>
+  </data>
+  <data name="RadioButtonLabelVentilationSystem" xml:space="preserve">
+    <value>System wentylacji</value>
+  </data>
+  <data name="RecordingCustomNoteLabelText" xml:space="preserve">
+    <value>Notatka</value>
+  </data>
+  <data name="RecordingCustomNotPlaceholderText" xml:space="preserve">
+    <value>Dodaj notatkę do tego pomiaru...</value>
+  </data>
+  <data name="MainMenuButtonStartBuildingRecording" xml:space="preserve">
+    <value>Rozpocznij pomiar w budynku</value>
+  </data>
+  <data name="MainMenuPrerecordingSwitchText" xml:space="preserve">
+    <value>Dołącz odczyty z 15 minut przed startem</value>
+  </data>
+  <data name="MainMenuSettingsButtonText" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="MainMenuHistoryButtonText" xml:space="preserve">
+    <value>Historia</value>
+  </data>
+  <data name="MainMenuResultFilterPlaceholderText" xml:space="preserve">
+    <value>Szukaj po nazwie...</value>
+  </data>
+  <data name="SettingsLanguageRestartHint" xml:space="preserve">
+    <value>Zmiana wymaga ponownego uruchomienia aplikacji.</value>
+  </data>
+  <data name="MainMenuModeBuilding" xml:space="preserve">
+    <value>Budynek</value>
+  </data>
+  <data name="MainMenuModeTransit" xml:space="preserve">
+    <value>Komunikacja</value>
+  </data>
+  <data name="MainMenuButtonStartTransitRecording" xml:space="preserve">
+    <value>Rozpocznij pomiar w komunikacji</value>
+  </data>
+  <data name="MainMenuBlockedNoBuilding" xml:space="preserve">
+    <value>Nie wybrano budynku</value>
+  </data>
+  <data name="MainMenuBlockedNoSensor" xml:space="preserve">
+    <value>Brak połączonego czujnika</value>
+  </data>
+  <data name="MainMenuBlockedWaitingCO2" xml:space="preserve">
+    <value>Oczekiwanie na odczyt CO2 (0 ppm)</value>
+  </data>
+  <data name="MainMenuBlockedNoStation" xml:space="preserve">
+    <value>Nie wybrano przystanku</value>
+  </data>
+  <data name="MainMenuBlockedNoRoute" xml:space="preserve">
+    <value>Nie wybrano linii</value>
+  </data>
+  <data name="RadioYes" xml:space="preserve">
+    <value>Tak</value>
+  </data>
+  <data name="RadioNo" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="RadioNoData" xml:space="preserve">
+    <value>Nie wiem</value>
+  </data>
+  <data name="TransitDestinationLabel" xml:space="preserve">
+    <value>Cel (opcjonalnie)</value>
+  </data>
+  <data name="TransitSearchNearbyStops" xml:space="preserve">
+    <value>Szukaj przystanków w pobliżu</value>
+  </data>
+  <data name="TransitSelectDestination" xml:space="preserve">
+    <value>Wybierz przystanek docelowy...</value>
+  </data>
+  <data name="TransitRouteStationPlaceholder" xml:space="preserve">
+    <value>[Linia / przystanek]</value>
+  </data>
+  <data name="MainMenuResumingRecording" xml:space="preserve">
+    <value>Wznawianie pomiaru…</value>
+  </data>
+  <data name="MainMenuSubmissionSuccessful" xml:space="preserve">
+    <value>✓  Wysłano pomyślnie</value>
+  </data>
+  <data name="MainMenuResumeRecording" xml:space="preserve">
+    <value>Wznów pomiar</value>
+  </data>
+  <data name="MainMenuRoutePreview" xml:space="preserve">
+    <value>Podgląd trasy</value>
+  </data>
+  <data name="MainMenuNewsButton" xml:space="preserve">
+    <value>Aktualności</value>
+  </data>
+  <data name="SettingsShowNewsNotification" xml:space="preserve">
+    <value>Pokazuj znacznik nowych aktualności</value>
+  </data>
+  <data name="MainMenuStatisticsButton" xml:space="preserve">
+    <value>Statystyki</value>
+  </data>
+  <data name="MainMenuOpenMapInBrowser" xml:space="preserve">
+    <value>🔗  Otwórz mapę w przeglądarce</value>
+  </data>
+  <data name="MainMenuManualButton" xml:space="preserve">
+    <value>📖  Instrukcja</value>
+  </data>
+  <data name="MainMenuDiscordButton" xml:space="preserve">
+    <value>💬  Dołącz do naszego Discorda</value>
+  </data>
+  <data name="MainMenuDataProtectionImprint" xml:space="preserve">
+    <value>🔗  Ochrona danych i nota prawna</value>
+  </data>
+  <data name="TransitSearchRoutesByName" xml:space="preserve">
+    <value>Szukaj linii po nazwie...</value>
+  </data>
+  <data name="HistoryFilterPlaceholder" xml:space="preserve">
+    <value>Filtruj po miejscu...</value>
+  </data>
+  <data name="HistoryGroupByLocation" xml:space="preserve">
+    <value>Grupuj według miejsca</value>
+  </data>
+  <data name="HistorySortAZ" xml:space="preserve">
+    <value>Sortuj A–Z</value>
+  </data>
+  <data name="HistoryRecordingsCount" xml:space="preserve">
+    <value>Pomiary: {0}</value>
+  </data>
+  <data name="HistoryPpmAvg" xml:space="preserve">
+    <value>śr. ppm</value>
+  </data>
+  <data name="HistoryDeleteTitle" xml:space="preserve">
+    <value>Usuń wpis</value>
+  </data>
+  <data name="HistoryDeleteConfirmOnline" xml:space="preserve">
+    <value>Czy chcesz usunąć ten wpis z bazy danych online i z lokalnej historii?</value>
+  </data>
+  <data name="HistoryDeleteConfirmLocal" xml:space="preserve">
+    <value>Usunąć ten wpis z lokalnej historii? (Brak identyfikatora wysyłki — wpisu online nie można usunąć.)</value>
+  </data>
+  <data name="HistoryDeleteButton" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="HistoryCancelButton" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="TimeAgoJustNow" xml:space="preserve">
+    <value>przed chwilą</value>
+  </data>
+  <data name="TimeAgoToday" xml:space="preserve">
+    <value>dzisiaj</value>
+  </data>
+  <data name="TimeAgoYesterday" xml:space="preserve">
+    <value>wczoraj</value>
+  </data>
+  <data name="TimeAgoDaysAgo" xml:space="preserve">
+    <value>{0} dni temu</value>
+  </data>
+  <data name="TimeAgoOneWeekAgo" xml:space="preserve">
+    <value>tydzień temu</value>
+  </data>
+  <data name="TimeAgoWeeksAgo" xml:space="preserve">
+    <value>{0} tygodnie temu</value>
+  </data>
+  <data name="TimeAgoOneMonthAgo" xml:space="preserve">
+    <value>miesiąc temu</value>
+  </data>
+  <data name="TimeAgoMonthsAgo" xml:space="preserve">
+    <value>{0} mies. temu</value>
+  </data>
+  <data name="TimeAgoOneYearAgo" xml:space="preserve">
+    <value>rok temu</value>
+  </data>
+  <data name="TimeAgoYearsAgo" xml:space="preserve">
+    <value>{0} lata temu</value>
+  </data>
+  <data name="ContextWindowsOpen" xml:space="preserve">
+    <value>Okna otwarte</value>
+  </data>
+  <data name="ContextWindowsClosed" xml:space="preserve">
+    <value>Okna zamknięte</value>
+  </data>
+  <data name="ContextVentilated" xml:space="preserve">
+    <value>Z wentylacją</value>
+  </data>
+  <data name="ContextNotVentilated" xml:space="preserve">
+    <value>Bez wentylacji</value>
+  </data>
+  <data name="HistoryStatsLine" xml:space="preserve">
+    <value>Min.: {0} · Maks.: {1} · Odczyty: {2}</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>Brak danych</value>
+  </data>
+  <data name="HistoryNoRecordingsYet" xml:space="preserve">
+    <value>Nie ma jeszcze pomiarów</value>
+  </data>
+  <data name="TransitSearchButton" xml:space="preserve">
+    <value>Szukaj przystanków</value>
+  </data>
+  <data name="TransitSearchingButton" xml:space="preserve">
+    <value>Szukanie…</value>
+  </data>
+  <data name="TransitModeAll" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="TransitModeBus" xml:space="preserve">
+    <value>Autobus</value>
+  </data>
+  <data name="TransitModeTram" xml:space="preserve">
+    <value>Tramwaj</value>
+  </data>
+  <data name="TransitModeTrain" xml:space="preserve">
+    <value>Pociąg</value>
+  </data>
+  <data name="TransitModeLightRail" xml:space="preserve">
+    <value>Szybki tramwaj</value>
+  </data>
+  <data name="TransitModeSubway" xml:space="preserve">
+    <value>Metro</value>
+  </data>
+  <data name="SensorWaitingForData" xml:space="preserve">
+    <value>Oczekiwanie na dane z czujnika…</value>
+  </data>
+  <data name="SmartHomeStep1" xml:space="preserve">
+    <value>Aby odczytać dane z Aranet4, musi być włączona funkcja Smart Home Integration.
+
+1) Otwórz oficjalną aplikację Aranet Home (zainstaluj ją z App Store, jeśli jej nie masz)</value>
+  </data>
+  <data name="SmartHomeStep2" xml:space="preserve">
+    <value>2) Stuknij ikonę koła zębatego w prawym górnym rogu czujnika</value>
+  </data>
+  <data name="SmartHomeStep3" xml:space="preserve">
+    <value>3) Przesuń suwak Smart Home Integration w prawo</value>
+  </data>
+  <data name="SmartHomeClose" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="NotificationRecordingTitle" xml:space="preserve">
+    <value>Pomiar CO2 w toku</value>
+  </data>
+  <data name="NotificationChannelDescription" xml:space="preserve">
+    <value>Utrzymuje połączenie z czujnikiem podczas pomiaru</value>
+  </data>
+  <data name="NotificationRecordingTapToReturn" xml:space="preserve">
+    <value>Stuknij, aby wrócić do aplikacji</value>
+  </data>
+  <data name="CommonMainMenuButton" xml:space="preserve">
+    <value>Menu główne</value>
+  </data>
+  <data name="CommonLoading" xml:space="preserve">
+    <value>Wczytywanie...</value>
+  </data>
+  <data name="DialogYes" xml:space="preserve">
+    <value>Tak</value>
+  </data>
+  <data name="DialogNo" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="DialogCancelMeasurementTitle" xml:space="preserve">
+    <value>Anuluj pomiar</value>
+  </data>
+  <data name="DialogCancelMeasurementMessage" xml:space="preserve">
+    <value>Czy na pewno chcesz anulować pomiar i wrócić do ekranu głównego?</value>
+  </data>
+  <data name="DialogSubmitMeasurementTitle" xml:space="preserve">
+    <value>Wyślij pomiar</value>
+  </data>
+  <data name="DialogSubmitMeasurementMessage" xml:space="preserve">
+    <value>Czy na pewno chcesz wysłać pomiar?</value>
+  </data>
+  <data name="DialogUploadFailedTitle" xml:space="preserve">
+    <value>Wysyłanie nie powiodło się</value>
+  </data>
+  <data name="DialogUploadFailedMessage" xml:space="preserve">
+    <value>Nie udało się wysłać danych i NIE zostały one zapisane. Spróbuj ponownie.
+
+Szczegóły: {0}</value>
+  </data>
+  <data name="DialogUploadErrorMessage" xml:space="preserve">
+    <value>Podczas wysyłania danych wystąpił błąd.
+
+Szczegóły: {0}</value>
+  </data>
+  <data name="SubmittingDataButton" xml:space="preserve">
+    <value>Wysyłanie danych...</value>
+  </data>
+  <data name="DialogNoSensorTitle" xml:space="preserve">
+    <value>Brak czujnika</value>
+  </data>
+  <data name="DialogNoSensorMessage" xml:space="preserve">
+    <value>Najpierw wybierz czujnik.</value>
+  </data>
+  <data name="DialogSensorNotReadyTitle" xml:space="preserve">
+    <value>Czujnik nie jest gotowy</value>
+  </data>
+  <data name="DialogSensorNotReadyMessage" xml:space="preserve">
+    <value>Nie udało się połączyć z czujnikiem. Spróbuj ponownie.</value>
+  </data>
+  <data name="DialogDeleteHistoryTitle" xml:space="preserve">
+    <value>Usuń historię</value>
+  </data>
+  <data name="DialogDeleteHistoryMessage" xml:space="preserve">
+    <value>Czy na pewno chcesz usunąć całą lokalną historię pomiarów?</value>
+  </data>
+  <data name="DialogDeleteLocationCacheMessage" xml:space="preserve">
+    <value>Czy na pewno chcesz usunąć pamięć podręczną lokalizacji?</value>
+  </data>
+  <data name="DialogPrivacyWarningTitle" xml:space="preserve">
+    <value>Ostrzeżenie o prywatności</value>
+  </data>
+  <data name="DialogPrivacyWarningMessage" xml:space="preserve">
+    <value>Wyłączenie zaokrąglania GPS może ujawnić Twoją dokładną lokalizację, gdy udostępnisz ten dziennik. Czy na pewno?</value>
+  </data>
+  <data name="DialogDisableRoundingConfirm" xml:space="preserve">
+    <value>Tak, wyłącz zaokrąglanie</value>
+  </data>
+  <data name="SettingsSectionLanguage" xml:space="preserve">
+    <value>Język</value>
+  </data>
+  <data name="SettingsAppLanguage" xml:space="preserve">
+    <value>Język aplikacji</value>
+  </data>
+  <data name="SettingsSectionSensorFilter" xml:space="preserve">
+    <value>Filtr czujników</value>
+  </data>
+  <data name="SettingsSensorFilterPlaceholder" xml:space="preserve">
+    <value>Pokazuj tylko czujniki zawierające ten tekst.</value>
+  </data>
+  <data name="SettingsSectionDisplay" xml:space="preserve">
+    <value>Wyświetlanie</value>
+  </data>
+  <data name="SettingsShowSortingToggle" xml:space="preserve">
+    <value>Pokazuj przełącznik sortowania budynków</value>
+  </data>
+  <data name="SettingsShowBuildingFilter" xml:space="preserve">
+    <value>Pokazuj filtr wyszukiwania budynków</value>
+  </data>
+  <data name="SettingsDefaultSortMode" xml:space="preserve">
+    <value>Domyślne sortowanie</value>
+  </data>
+  <data name="SettingsShowWebsiteButton" xml:space="preserve">
+    <value>Pokazuj przycisk „Otwórz mapę w przeglądarce”</value>
+  </data>
+  <data name="SettingsShowImprintButton" xml:space="preserve">
+    <value>Pokazuj przycisk „Ochrona danych i nota prawna”</value>
+  </data>
+  <data name="SettingsShowManualButton" xml:space="preserve">
+    <value>Pokazuj przycisk „Instrukcja”</value>
+  </data>
+  <data name="SettingsShowDiscordButton" xml:space="preserve">
+    <value>Pokazuj przycisk „Dołącz do naszego Discorda”</value>
+  </data>
+  <data name="SettingsShowRoutePreview" xml:space="preserve">
+    <value>Pokazuj mapę podglądu trasy</value>
+  </data>
+  <data name="SettingsShowChangeRoute" xml:space="preserve">
+    <value>Pokazuj opcję „Zmień linię” podczas pomiaru w komunikacji</value>
+  </data>
+  <data name="SettingsSectionRecording" xml:space="preserve">
+    <value>Pomiar</value>
+  </data>
+  <data name="SettingsConfirmBeforeSubmit" xml:space="preserve">
+    <value>Potwierdzenie przed wysłaniem pomiaru</value>
+  </data>
+  <data name="SettingsAllowStartWithoutSensorData" xml:space="preserve">
+    <value>Zezwalaj na rozpoczęcie pomiaru przed pierwszym odczytem czujnika</value>
+  </data>
+  <data name="SettingsStopScanAtFirstSensor" xml:space="preserve">
+    <value>Kończ wyszukiwanie po znalezieniu pierwszego czujnika (szybszy start, jeśli używasz tylko jednego czujnika)</value>
+  </data>
+  <data name="SettingsNoteEnterAddsLineBreak" xml:space="preserve">
+    <value>Klawisz Enter dodaje nową linię w notatkach (zamknij klawiaturę przyciskiem Wstecz lub stukając poza polem)</value>
+  </data>
+  <data name="SettingsShowLocationType" xml:space="preserve">
+    <value>Pokazuj rodzaj wybranego miejsca (np. bar lub kino)</value>
+  </data>
+  <data name="SettingsKeepRecordingInBackground" xml:space="preserve">
+    <value>Kontynuuj pomiar, gdy aplikacja działa w tle (wyświetla powiadomienie)</value>
+  </data>
+  <data name="SettingsSectionData" xml:space="preserve">
+    <value>Dane</value>
+  </data>
+  <data name="SettingsUseLiveLocationService" xml:space="preserve">
+    <value>Używaj usługi lokalizacji na żywo (mniej niezawodna, ale aktualizowana co minutę zamiast raz dziennie)</value>
+  </data>
+  <data name="SettingsEnableLocationCaching" xml:space="preserve">
+    <value>Włącz pamięć podręczną lokalizacji</value>
+  </data>
+  <data name="SettingsCacheRangeOverride" xml:space="preserve">
+    <value>Własny promień wyszukiwania w pamięci podręcznej</value>
+  </data>
+  <data name="SettingsEnableHistory" xml:space="preserve">
+    <value>Włącz lokalną historię pomiarów</value>
+  </data>
+  <data name="SettingsDeleteLocationCache" xml:space="preserve">
+    <value>Usuń pamięć podręczną lokalizacji</value>
+  </data>
+  <data name="SettingsDeleteHistory" xml:space="preserve">
+    <value>Usuń lokalną historię pomiarów</value>
+  </data>
+  <data name="SettingsSectionDebug" xml:space="preserve">
+    <value>Diagnostyka</value>
+  </data>
+  <data name="SettingsRoundGps" xml:space="preserve">
+    <value>Zaokrąglaj pozycję GPS do 0,5°</value>
+  </data>
+  <data name="SettingsCopyDebugLog" xml:space="preserve">
+    <value>Kopiuj dziennik diagnostyczny do schowka</value>
+  </data>
+  <data name="MainMenuTitle" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="MainMenuFetchingData" xml:space="preserve">
+    <value>Pobieranie danych...</value>
+  </data>
+  <data name="MainMenuSmartHomeNotEnabled" xml:space="preserve">
+    <value>⚠ Smart Home Integration nie jest włączona</value>
+  </data>
+  <data name="TransitSelectRoute" xml:space="preserve">
+    <value>Wybierz linię...</value>
+  </data>
+  <data name="TransitMeasurementTitle" xml:space="preserve">
+    <value>Pomiar w komunikacji</value>
+  </data>
+  <data name="TransitLineLabel" xml:space="preserve">
+    <value>Linia</value>
+  </data>
+  <data name="TransitSearchRoutesNearMe" xml:space="preserve">
+    <value>Szukaj linii w pobliżu</value>
+  </data>
+  <data name="TransitApplyRouteChange" xml:space="preserve">
+    <value>Zastosuj zmianę linii</value>
+  </data>
+  <data name="TransitNoGpsPosition" xml:space="preserve">
+    <value>Nie udało się ustalić pozycji GPS.</value>
+  </data>
+  <data name="TransitNoStopsNearby" xml:space="preserve">
+    <value>Nie znaleziono przystanków w pobliżu.</value>
+  </data>
+  <data name="TransitSearchFailed" xml:space="preserve">
+    <value>Wyszukiwanie nie powiodło się.</value>
+  </data>
+  <data name="TransitNoCachedStopsNearby" xml:space="preserve">
+    <value>Nie znaleziono zapisanych przystanków w pobliżu.</value>
+  </data>
+  <data name="TransitCacheLoadFailed" xml:space="preserve">
+    <value>Nie udało się wczytać pamięci podręcznej.</value>
+  </data>
+  <data name="MapPageTitle" xml:space="preserve">
+    <value>Mapa</value>
+  </data>
+  <data name="MapBackToHistory" xml:space="preserve">
+    <value>← Historia</value>
+  </data>
+  <data name="MapReloadTiles" xml:space="preserve">
+    <value>Wczytaj ponownie kafelki mapy</value>
+  </data>
+  <data name="MapFilterBuildings" xml:space="preserve">
+    <value>Budynki</value>
+  </data>
+  <data name="MapShowLabels" xml:space="preserve">
+    <value>Etykiety</value>
+  </data>
+  <data name="MapNotAvailableWindows" xml:space="preserve">
+    <value>Widok mapy niedostępny w systemie Windows</value>
+  </data>
+  <data name="HistoryExportData" xml:space="preserve">
+    <value>Eksportuj dane</value>
+  </data>
+  <data name="HistoryImportData" xml:space="preserve">
+    <value>Importuj dane</value>
+  </data>
+  <data name="StatisticsCommunityStats" xml:space="preserve">
+    <value>Statystyki społeczności</value>
+  </data>
+  <data name="StatisticsMeasurementsByCountry" xml:space="preserve">
+    <value>Pomiary według kraju</value>
+  </data>
+  <data name="StatisticsColumnCountry" xml:space="preserve">
+    <value>Kraj</value>
+  </data>
+  <data name="StatisticsColumnCount" xml:space="preserve">
+    <value>Liczba</value>
+  </data>
+  <data name="StatusGpsStatus" xml:space="preserve">
+    <value>Stan GPS</value>
+  </data>
+  <data name="StatusGpsPermissions" xml:space="preserve">
+    <value>Uprawnienia GPS</value>
+  </data>
+  <data name="StatusBtStatus" xml:space="preserve">
+    <value>Stan BT</value>
+  </data>
+  <data name="StatusBtPermissions" xml:space="preserve">
+    <value>Uprawnienia BT</value>
+  </data>
+  <data name="StatusAllReady" xml:space="preserve">
+    <value>✓ GPS i Bluetooth gotowe</value>
+  </data>
+  <data name="GpsAcquiring" xml:space="preserve">
+    <value>Ustalanie pozycji GPS...</value>
+  </data>
+  <data name="GpsNoValidDataYet" xml:space="preserve">
+    <value>Brak jeszcze prawidłowych danych GPS.</value>
+  </data>
+  <data name="BuildingsFetching" xml:space="preserve">
+    <value>Pobieranie budynków...</value>
+  </data>
+  <data name="BuildingsFetchFailed" xml:space="preserve">
+    <value>Pobieranie nie powiodło się: {0}</value>
+  </data>
+  <data name="BuildingsParsing" xml:space="preserve">
+    <value>Pobrano, przetwarzanie...</value>
+  </data>
+  <data name="BuildingsSearching" xml:space="preserve">
+    <value>Wyszukiwanie budynków...</value>
+  </data>
+  <data name="BuildingsFound" xml:space="preserve">
+    <value>Znalezione budynki: {0}.</value>
+  </data>
+  <data name="BuildingsSearchFailed" xml:space="preserve">
+    <value>Wyszukiwanie nie powiodło się: {0}</value>
+  </data>
+  <data name="StatisticsLoadFailed" xml:space="preserve">
+    <value>Nie udało się wczytać danych: {0}</value>
+  </data>
+  <data name="StatisticsTotal" xml:space="preserve">
+    <value>Łącznie: {0:N0}</value>
+  </data>
+  <data name="HistoryLatest" xml:space="preserve">
+    <value>ostatnio: {0}</value>
+  </data>
+  <data name="RecordingNoActive" xml:space="preserve">
+    <value>[Brak pomiaru]</value>
+  </data>
+  <data name="DialogEnableBluetoothTitle" xml:space="preserve">
+    <value>Włącz Bluetooth</value>
+  </data>
+  <data name="DialogEnableBluetoothMessage" xml:space="preserve">
+    <value>Bluetooth jest obecnie wyłączony. Czy chcesz go włączyć?</value>
+  </data>
+  <data name="DialogEnableGpsTitle" xml:space="preserve">
+    <value>Włącz GPS</value>
+  </data>
+  <data name="DialogEnableGpsMessage" xml:space="preserve">
+    <value>GPS jest obecnie wyłączony. Czy chcesz go włączyć?</value>
+  </data>
+  <data name="DialogEnableGpsMessageIos" xml:space="preserve">
+    <value>Usługi lokalizacji są wyłączone. Włącz GPS w Ustawieniach.</value>
+  </data>
+  <data name="DialogOpenSettings" xml:space="preserve">
+    <value>Otwórz Ustawienia</value>
+  </data>
+  <data name="ToastNoSensorsRetrying" xml:space="preserve">
+    <value>Nie znaleziono czujników, ponowne wyszukiwanie…</value>
+  </data>
+  <data name="DialogDebugLogCopiedTitle" xml:space="preserve">
+    <value>Skopiowano dziennik</value>
+  </data>
+  <data name="DialogDebugLogCopiedMessage" xml:space="preserve">
+    <value>Dziennik diagnostyczny został skopiowany do schowka.</value>
+  </data>
+</root>

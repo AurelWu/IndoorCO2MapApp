@@ -281,6 +281,9 @@
             <SearchBar x:Name="FilterSearchBar"
                        Placeholder="{x:Static t:Localisation.HistoryFilterPlaceholder}"
                        Text="{Binding FilterText}"
+                       Keyboard="Text"
+                       IsTextPredictionEnabled="False"
+                       IsSpellCheckEnabled="False"
                        SearchButtonPressed="OnFilterSearchButtonPressed"
                        HorizontalOptions="Fill" />
 
