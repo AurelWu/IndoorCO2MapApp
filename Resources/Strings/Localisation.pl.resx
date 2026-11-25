@@ -193,6 +193,12 @@
   <data name="MainMenuBlockedNoRoute" xml:space="preserve">
     <value>Nie wybrano linii</value>
   </data>
+  <data name="MainMenuBlockedNoAirport" xml:space="preserve">
+    <value>Nie wybrano lotniska</value>
+  </data>
+  <data name="MainMenuBlockedNoFlightNumber" xml:space="preserve">
+    <value>Brak prawidłowego numeru lotu</value>
+  </data>
   <data name="RadioYes" xml:space="preserve">
     <value>Tak</value>
   </data>
@@ -349,11 +355,11 @@
   <data name="TransitModeTrain" xml:space="preserve">
     <value>Pociąg</value>
   </data>
-  <data name="TransitModeLightRail" xml:space="preserve">
-    <value>Szybki tramwaj</value>
-  </data>
   <data name="TransitModeSubway" xml:space="preserve">
     <value>Metro</value>
+  </data>
+  <data name="TransitModePlane" xml:space="preserve">
+    <value>Samolot</value>
   </data>
   <data name="SensorWaitingForData" xml:space="preserve">
     <value>Oczekiwanie na dane z czujnika…</value>
@@ -585,6 +591,18 @@ Szczegóły: {0}</value>
   </data>
   <data name="TransitCacheLoadFailed" xml:space="preserve">
     <value>Nie udało się wczytać pamięci podręcznej.</value>
+  </data>
+  <data name="TransitSearchAirports" xml:space="preserve">
+    <value>Szukaj lotnisk</value>
+  </data>
+  <data name="TransitNoAirportsNearby" xml:space="preserve">
+    <value>Brak lotnisk w promieniu 5 km.</value>
+  </data>
+  <data name="TransitFlightNumberPlaceholder" xml:space="preserve">
+    <value>Numer lotu, np. LH 400</value>
+  </data>
+  <data name="TransitFlightNumberHint" xml:space="preserve">
+    <value>Użyj numeru lotu z karty pokładowej, np. LH 400 lub 4U 1234</value>
   </data>
   <data name="MapPageTitle" xml:space="preserve">
     <value>Mapa</value>

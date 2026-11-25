@@ -44,7 +44,13 @@ namespace IndoorCO2MapAppV2.Pages
         /// </summary>
         private const int TransitSearchRangeMeters = 500;
 
-        private readonly TransitSearchViewModel _changeRouteVm = new();
+        private readonly TransitSearchViewModel _changeRouteVm = new(includeFlights: false);
+
+        // A flight has no route to change, and its destination is an airport from the bundled
+        // list instead of a stop from the transit tiles.
+        private static bool IsFlightRecording =>
+            RecordingManager.Instance.ActiveRecording?.AdditionalDataByParameter
+                .GetValueOrDefault("vehicleType") == FlightCodes.VehicleType;
         private bool _changeRouteExpanded;
 #if !WINDOWS
         private Mapsui.UI.Maui.MapControl? _changeRouteMapControl;
@@ -153,9 +159,13 @@ namespace IndoorCO2MapAppV2.Pages
                 // Slider is now fully reset + restored; genuine user trims may take effect.
                 _trimUiReady = true;
 
+                bool isFlight = IsFlightRecording;
+                SearchEndpointButton.Text = isFlight ? Localisation.TransitSearchAirports : Localisation.TransitSearchNearbyStops;
+                LoadEndpointCacheButton.IsVisible = !isFlight;
+
                 // ---- Change-route section setup ----
-                ChangeRouteCard.IsVisible = UserSettings.Instance.ShowChangeRouteInRecording;
-                if (!UserSettings.Instance.ShowChangeRouteInRecording) return;
+                ChangeRouteCard.IsVisible = UserSettings.Instance.ShowChangeRouteInRecording && !isFlight;
+                if (!ChangeRouteCard.IsVisible) return;
                 _changeRouteVm.ShowRoutePreview = UserSettings.Instance.ShowRoutePreview;
                 RouteModeFilter.Items = new List<string>(_changeRouteVm.ModeFilterOptions);
                 RouteModeFilter.SelectedItem = _changeRouteVm.ModeFilter;
@@ -500,12 +510,23 @@ namespace IndoorCO2MapAppV2.Pages
                 }
                 double lat = loc.Latitude, lon = loc.Longitude;
 #endif
-                var (stations, _) = await PMTilesTransitService.Instance.SearchAsync(lat, lon, TransitSearchRangeMeters);
-                if (UserSettings.Instance.EnableLocationCaching)
+                bool isFlight = IsFlightRecording;
+                List<LocationData> stations;
+                if (isFlight)
                 {
-                    foreach (var s in stations)
-                        await App.TransitStationCacheDb.InsertOrReplaceAsync(s);
-                    await App.TransitStationCacheDb.TrimAsync(100_000);
+                    // Bundled list: works right after landing, before the phone has network.
+                    await AirportDirectory.EnsureLoadedAsync();
+                    stations = AirportDirectory.FindNear(lat, lon);
+                }
+                else
+                {
+                    (stations, _) = await PMTilesTransitService.Instance.SearchAsync(lat, lon, TransitSearchRangeMeters);
+                    if (UserSettings.Instance.EnableLocationCaching)
+                    {
+                        foreach (var s in stations)
+                            await App.TransitStationCacheDb.InsertOrReplaceAsync(s);
+                        await App.TransitStationCacheDb.TrimAsync(100_000);
+                    }
                 }
                 await MainThread.InvokeOnMainThreadAsync(() =>
                 {
@@ -514,7 +535,7 @@ namespace IndoorCO2MapAppV2.Pages
                         EndpointPicker.SelectedIndex = 0;
                     else
                     {
-                        EndpointStatusLabel.Text = Localisation.TransitNoStopsNearby;
+                        EndpointStatusLabel.Text = isFlight ? Localisation.TransitNoAirportsNearby : Localisation.TransitNoStopsNearby;
                         EndpointStatusLabel.IsVisible = true;
                     }
                 });

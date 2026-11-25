@@ -297,10 +297,12 @@
                                     IsEnabled="{Binding BuildingSearch.HasValidGPS}"
                                     HorizontalOptions="Fill"
                                     Grid.Column="0" />
+                            <!-- The airport list is bundled, so Plane mode has no cache to load. -->
                             <Button Text="📁"
                                     FontSize="20"
                                     Clicked="OnGetCachedTransitLocationsClicked"
                                     IsEnabled="{Binding BuildingSearch.HasValidGPS}"
+                                    IsVisible="{Binding Transit.IsRouteMode}"
                                     HorizontalOptions="Fill"
                                     Grid.Column="1" />
                         </Grid>
@@ -317,8 +319,18 @@
                                 HeightRequest="20" />
                         </HorizontalStackLayout>
 
+                        <!-- Airport picker (Plane mode) -->
+                        <Border IsVisible="{Binding Transit.IsFlightMode}"
+                                Stroke="{AppThemeBinding Light={StaticResource DividerColor}, Dark={StaticResource DividerColorDark}}"
+                                StrokeThickness="{OnPlatform iOS=2, Android=0}">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
+                            <Picker ItemsSource="{Binding Transit.Airports}"
+                                    SelectedItem="{Binding Transit.SelectedAirport}"
+                                    ItemDisplayBinding="{Binding Converter={StaticResource LocationDisplayConverter}}" />
+                        </Border>
+
                         <!-- Station picker -->
-                        <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center" HorizontalOptions="Fill">
+                        <Grid IsVisible="{Binding Transit.IsRouteMode}" ColumnDefinitions="*, Auto" VerticalOptions="Center" HorizontalOptions="Fill">
                             <Border Grid.Column="0"
                                     Stroke="{AppThemeBinding Light={StaticResource DividerColor}, Dark={StaticResource DividerColorDark}}"
                                     StrokeThickness="{OnPlatform iOS=2, Android=0}">
@@ -347,6 +359,22 @@
                             FillWidth="True"
                             MaxItemsPerRow="3"
                             SelectionChangedCommand="{Binding Transit.ModeFilterChangedCommand}" />
+
+                        <!-- Flight number (Plane mode): replaces the route, which flights don't have -->
+                        <VerticalStackLayout IsVisible="{Binding Transit.IsFlightMode}" Spacing="4">
+                            <Entry Placeholder="{x:Static t:Localisation.TransitFlightNumberPlaceholder}"
+                                   Text="{Binding Transit.FlightNumberText}"
+                                   Keyboard="Text"
+                                   IsTextPredictionEnabled="False"
+                                   IsSpellCheckEnabled="False" />
+                            <Label Text="{x:Static t:Localisation.TransitFlightNumberHint}"
+                                   IsVisible="{Binding Transit.ShowFlightNumberHint}"
+                                   Style="{StaticResource CaptionLabelStyle}"
+                                   FontSize="12" />
+                        </VerticalStackLayout>
+
+                        <!-- Route picker, filter and preview (not for flights) -->
+                        <VerticalStackLayout IsVisible="{Binding Transit.IsRouteMode}" Spacing="10">
 
                         <!-- Route picker -->
                         <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center" HorizontalOptions="Fill">
@@ -410,6 +438,8 @@
                                     </Grid>
                                 </Border>
                             </VerticalStackLayout>
+                        </VerticalStackLayout>
+
                         </VerticalStackLayout>
 
                     </VerticalStackLayout>

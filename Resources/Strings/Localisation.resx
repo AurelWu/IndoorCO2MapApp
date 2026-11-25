@@ -252,6 +252,12 @@
   <data name="MainMenuBlockedNoRoute" xml:space="preserve">
     <value>No route selected</value>
   </data>
+  <data name="MainMenuBlockedNoAirport" xml:space="preserve">
+    <value>No airport selected</value>
+  </data>
+  <data name="MainMenuBlockedNoFlightNumber" xml:space="preserve">
+    <value>No valid flight number</value>
+  </data>
   <data name="RadioYes" xml:space="preserve">
     <value>Yes</value>
   </data>
@@ -408,11 +414,11 @@
   <data name="TransitModeTrain" xml:space="preserve">
     <value>Train</value>
   </data>
-  <data name="TransitModeLightRail" xml:space="preserve">
-    <value>LightRail</value>
-  </data>
   <data name="TransitModeSubway" xml:space="preserve">
     <value>Subway</value>
+  </data>
+  <data name="TransitModePlane" xml:space="preserve">
+    <value>Plane</value>
   </data>
   <data name="SensorWaitingForData" xml:space="preserve">
     <value>Waiting for sensor data…</value>
@@ -644,6 +650,18 @@ Details: {0}</value>
   </data>
   <data name="TransitCacheLoadFailed" xml:space="preserve">
     <value>Cache load failed.</value>
+  </data>
+  <data name="TransitSearchAirports" xml:space="preserve">
+    <value>Search Airports</value>
+  </data>
+  <data name="TransitNoAirportsNearby" xml:space="preserve">
+    <value>No airports within 5 km.</value>
+  </data>
+  <data name="TransitFlightNumberPlaceholder" xml:space="preserve">
+    <value>Flight number, e.g. LH 400</value>
+  </data>
+  <data name="TransitFlightNumberHint" xml:space="preserve">
+    <value>Use the flight number from your boarding pass, e.g. LH 400 or 4U 1234</value>
   </data>
   <data name="MapPageTitle" xml:space="preserve">
     <value>Map</value>

@@ -18,10 +18,31 @@ namespace IndoorCO2MapAppV2.ViewModels
         private double _searchLat;
         private double _searchLon;
 
-        public List<string> ModeFilterOptions { get; } = [Localisation.TransitModeAll, Localisation.TransitModeBus, Localisation.TransitModeTram, Localisation.TransitModeTrain, Localisation.TransitModeLightRail, Localisation.TransitModeSubway];
+        public List<string> ModeFilterOptions { get; }
 
         public ObservableCollection<LocationData> Stations { get; } = [];
         public ObservableCollection<TransitLineData> FilteredRoutes { get; } = [];
+
+        // Flights have no OSM route: the user picks the departure airport from the bundled
+        // list and types the flight number instead of choosing a route.
+        public ObservableCollection<LocationData> Airports { get; } = [];
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(CanStartRecording))]
+        private LocationData? selectedAirport;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(CanStartRecording))]
+        [NotifyPropertyChangedFor(nameof(ParsedFlight))]
+        [NotifyPropertyChangedFor(nameof(ShowFlightNumberHint))]
+        private string flightNumberText = "";
+
+        public FlightNumber? ParsedFlight => FlightNumber.TryParse(FlightNumberText, out var f) ? f : null;
+
+        public bool ShowFlightNumberHint => !string.IsNullOrWhiteSpace(FlightNumberText) && ParsedFlight == null;
+
+        public bool IsFlightMode => ModeFilter == Localisation.TransitModePlane;
+        public bool IsRouteMode => !IsFlightMode;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(CanStartRecording))]
@@ -35,6 +56,10 @@ namespace IndoorCO2MapAppV2.ViewModels
         private string routeFilterText = "";
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsFlightMode))]
+        [NotifyPropertyChangedFor(nameof(IsRouteMode))]
+        [NotifyPropertyChangedFor(nameof(CanStartRecording))]
+        [NotifyPropertyChangedFor(nameof(SearchButtonText))]
         private string modeFilter = Localisation.TransitModeAll;
 
         [ObservableProperty]
@@ -73,9 +98,14 @@ namespace IndoorCO2MapAppV2.ViewModels
         public bool HasRouteGeometry => SelectedRouteGeometry != null;
         public string RoutePreviewExpanderText => IsRoutePreviewExpanded ? "▲" : "▼";
 
-        public string SearchButtonText => IsSearching ? Localisation.TransitSearchingButton : Localisation.TransitSearchButton;
+        public string SearchButtonText =>
+            IsSearching ? Localisation.TransitSearchingButton
+            : IsFlightMode ? Localisation.TransitSearchAirports
+            : Localisation.TransitSearchButton;
 
-        public bool CanStartRecording => SelectedStation != null && SelectedRoute != null;
+        public bool CanStartRecording => IsFlightMode
+            ? SelectedAirport != null && ParsedFlight != null
+            : SelectedStation != null && SelectedRoute != null;
 
         public bool IsStationFavourited =>
             SelectedStation != null &&
@@ -126,8 +156,17 @@ namespace IndoorCO2MapAppV2.ViewModels
 
         public IRelayCommand<string> ModeFilterChangedCommand { get; }
 
-        public TransitSearchViewModel()
+        /// <param name="includeFlights">False for changing the route during a recording: a bus
+        /// ride can't turn into a flight.</param>
+        public TransitSearchViewModel(bool includeFlights = true)
         {
+            // Light rail and monorail are filed under Train (see RefreshRoutes): in OSM the
+            // S-Bahn is usually route=light_rail, and the space went to Plane.
+            ModeFilterOptions = [Localisation.TransitModeAll, Localisation.TransitModeBus, Localisation.TransitModeTram,
+                                 Localisation.TransitModeTrain, Localisation.TransitModeSubway];
+            if (includeFlights)
+                ModeFilterOptions.Add(Localisation.TransitModePlane);
+
             ModeFilterChangedCommand = new RelayCommand<string>(mode =>
             {
                 if (mode == null) return;
@@ -173,8 +212,30 @@ namespace IndoorCO2MapAppV2.ViewModels
             TransitRouteDisplayConverter.CurrentSearchLon = lon;
         }
 
+        /// <summary>Fills <see cref="Airports"/> from the bundled list: no network needed.</summary>
+        public async Task LoadAirportsAsync(double lat, double lon)
+        {
+            await AirportDirectory.EnsureLoadedAsync();
+            var favKeys = UserSettings.Instance.FavouriteLocationKeys;
+            var list = AirportDirectory.FindNear(lat, lon);
+
+            Airports.Clear();
+            foreach (var a in list.Where(a => favKeys.Contains(a.FavouriteKey))
+                                  .Concat(list.Where(a => !favKeys.Contains(a.FavouriteKey))))
+                Airports.Add(a);
+
+            SelectedAirport = Airports.FirstOrDefault();
+            Status = Airports.Count == 0 ? Localisation.TransitNoAirportsNearby : "";
+        }
+
         public async Task SearchTransitAsync(double lat, double lon, int searchRange, CancellationToken ct = default)
         {
+            if (IsFlightMode)
+            {
+                await LoadAirportsAsync(lat, lon);
+                return;
+            }
+
             IsSearching = true;
             Status = "Searching transit…";
             try
@@ -266,8 +327,7 @@ namespace IndoorCO2MapAppV2.ViewModels
             string[] osmTypes = [];
             if (ModeFilter == Localisation.TransitModeBus)            osmTypes = ["bus"];
             else if (ModeFilter == Localisation.TransitModeTram)      osmTypes = ["tram"];
-            else if (ModeFilter == Localisation.TransitModeTrain)     osmTypes = ["train"];
-            else if (ModeFilter == Localisation.TransitModeLightRail) osmTypes = ["light_rail", "monorail"];
+            else if (ModeFilter == Localisation.TransitModeTrain)     osmTypes = ["train", "light_rail", "monorail"];
             else if (ModeFilter == Localisation.TransitModeSubway)    osmTypes = ["subway"];
 
             IEnumerable<TransitLineData> data = _locationStore.TransitLines;

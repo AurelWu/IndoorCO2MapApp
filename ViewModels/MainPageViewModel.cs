@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IndoorCO2MapAppV2.CO2Monitors;
+using IndoorCO2MapAppV2.ExtensionMethods;
 using IndoorCO2MapAppV2.Pages;
 using IndoorCO2MapAppV2.Recording;
 using IndoorCO2MapAppV2.Resources.Strings;
@@ -84,12 +85,21 @@ namespace IndoorCO2MapAppV2.ViewModels
 
             Transit.PropertyChanged += (s, e) =>
             {
-                if (e.PropertyName == nameof(Transit.SelectedStation) ||
-                    e.PropertyName == nameof(Transit.SelectedRoute))
+                // CanStartRecording also covers the airport and flight number in Plane mode.
+                if (e.PropertyName == nameof(Transit.CanStartRecording))
                 {
                     OnPropertyChanged(nameof(CanStartTransitRecording));
                     OnPropertyChanged(nameof(IsTransitRecordingBlocked));
                     OnPropertyChanged(nameof(TransitRecordingBlockedReason));
+                }
+
+                // Switching to Plane lists nearby airports straight away when the position is
+                // already known; the list is offline, so there's nothing to wait for.
+                if (e.PropertyName == nameof(Transit.ModeFilter) && Transit.IsFlightMode &&
+                    Transit.Airports.Count == 0 && BuildingSearch.HasValidGPS)
+                {
+                    Transit.LoadAirportsAsync(BuildingSearch.Latitude!.Value, BuildingSearch.Longitude!.Value)
+                        .SafeFireAndForget("MainPageViewModel|LoadAirportsAsync");
                 }
             };
         }
@@ -120,19 +130,44 @@ namespace IndoorCO2MapAppV2.ViewModels
 
         private async Task StartTransitRecordingAsync()
         {
-            var station = Transit.SelectedStation;
-            var route = Transit.SelectedRoute;
-            if (station == null || route == null || Sensor.SelectedDevice == null || !Sensor.IsDeviceConnected) return;
+            if (Sensor.SelectedDevice == null || !Sensor.IsDeviceConnected) return;
+
+            // A flight is stored like any transit ride: the airport is the start stop and the
+            // flight number the route, with types "a" / "f" and IDs encoded per FlightCodes.
+            LocationData start;
+            string vehicleType, startType, routeType, routeName, shortRouteName;
+            long routeId;
+            if (Transit.IsFlightMode)
+            {
+                if (Transit.SelectedAirport is not { } airport || Transit.ParsedFlight is not { } flight) return;
+                start = airport;
+                vehicleType = FlightCodes.VehicleType;
+                startType = airport.Type;
+                routeType = FlightCodes.RouteType;
+                routeId = flight.Encoded;
+                routeName = shortRouteName = flight.Display;
+            }
+            else
+            {
+                if (Transit.SelectedStation is not { } station || Transit.SelectedRoute is not { } route) return;
+                start = station;
+                vehicleType = route.VehicleType;
+                startType = "node";
+                routeType = route.NWRType;
+                routeId = route.ID;
+                routeName = route.Name;
+                shortRouteName = route.ShortenedName.Trim();
+            }
 
             var monitorType = Sensor.SelectedDevice.DetectedType
                 ?? CO2MonitorProviderFactory.DetectFromName(Sensor.SelectedDevice.Name);
 
             await RecordingManager.Instance.StartRecordingAsync(
-                route.NWRType,
-                route.ID,
-                station.Latitude,
-                station.Longitude,
-                $"{route.ShortenedName.Trim()} ({station.Name})",
+                routeType,
+                routeId,
+                start.Latitude,
+                start.Longitude,
+                $"{shortRouteName} ({start.Name})",
                 monitorType?.ToString() ?? "",
                 Sensor.SelectedDevice.Id,
                 Settings.EnablePreRecording);
@@ -140,15 +175,15 @@ namespace IndoorCO2MapAppV2.ViewModels
             var rec = RecordingManager.Instance.ActiveRecording;
             if (rec != null)
             {
-                rec.AdditionalDataByParameter.TryAdd("vehicleType", route.VehicleType);
-                rec.AdditionalDataByParameter.TryAdd("startNWRType", "node");
-                rec.AdditionalDataByParameter.TryAdd("startID", station.ID.ToString());
-                rec.AdditionalDataByParameter.TryAdd("startName", station.Name);
-                rec.AdditionalDataByParameter.TryAdd("startLat", station.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture));
-                rec.AdditionalDataByParameter.TryAdd("startLon", station.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture));
-                rec.AdditionalDataByParameter.TryAdd("routeNWRType", route.NWRType);
-                rec.AdditionalDataByParameter.TryAdd("routeID", route.ID.ToString());
-                rec.AdditionalDataByParameter.TryAdd("routeName", route.Name);
+                rec.AdditionalDataByParameter.TryAdd("vehicleType", vehicleType);
+                rec.AdditionalDataByParameter.TryAdd("startNWRType", startType);
+                rec.AdditionalDataByParameter.TryAdd("startID", start.ID.ToString());
+                rec.AdditionalDataByParameter.TryAdd("startName", start.Name);
+                rec.AdditionalDataByParameter.TryAdd("startLat", start.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                rec.AdditionalDataByParameter.TryAdd("startLon", start.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                rec.AdditionalDataByParameter.TryAdd("routeNWRType", routeType);
+                rec.AdditionalDataByParameter.TryAdd("routeID", routeId.ToString());
+                rec.AdditionalDataByParameter.TryAdd("routeName", routeName);
             }
 
             await AppPage.NavigateAsync("///transit");
@@ -177,8 +212,7 @@ namespace IndoorCO2MapAppV2.ViewModels
         }
 
         public bool CanStartTransitRecording =>
-            Transit.SelectedStation != null &&
-            Transit.SelectedRoute != null &&
+            Transit.CanStartRecording &&
             Sensor.SelectedDevice != null &&
             Sensor.IsDeviceConnected &&
             Sensor.CurrentCO2 > 0;
@@ -189,8 +223,16 @@ namespace IndoorCO2MapAppV2.ViewModels
         {
             get
             {
-                if (Transit.SelectedStation == null) return Localisation.MainMenuBlockedNoStation;
-                if (Transit.SelectedRoute == null)   return Localisation.MainMenuBlockedNoRoute;
+                if (Transit.IsFlightMode)
+                {
+                    if (Transit.SelectedAirport == null) return Localisation.MainMenuBlockedNoAirport;
+                    if (Transit.ParsedFlight == null)    return Localisation.MainMenuBlockedNoFlightNumber;
+                }
+                else
+                {
+                    if (Transit.SelectedStation == null) return Localisation.MainMenuBlockedNoStation;
+                    if (Transit.SelectedRoute == null)   return Localisation.MainMenuBlockedNoRoute;
+                }
                 if (Sensor.SelectedDevice == null || !Sensor.IsDeviceConnected)
                                                      return Localisation.MainMenuBlockedNoSensor;
                 if (Sensor.CurrentCO2 == 0)          return Localisation.MainMenuBlockedWaitingCO2;

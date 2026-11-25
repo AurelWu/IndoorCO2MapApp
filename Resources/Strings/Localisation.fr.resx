@@ -193,6 +193,12 @@
   <data name="MainMenuBlockedNoRoute" xml:space="preserve">
     <value>Aucune ligne s&#233;lectionn&#233;e</value>
   </data>
+  <data name="MainMenuBlockedNoAirport" xml:space="preserve">
+    <value>Aucun aéroport sélectionné</value>
+  </data>
+  <data name="MainMenuBlockedNoFlightNumber" xml:space="preserve">
+    <value>Aucun numéro de vol valide</value>
+  </data>
   <data name="RadioYes" xml:space="preserve">
     <value>Oui</value>
   </data>
@@ -349,11 +355,11 @@
   <data name="TransitModeTrain" xml:space="preserve">
     <value>Train</value>
   </data>
-  <data name="TransitModeLightRail" xml:space="preserve">
-    <value>Train l&#233;ger</value>
-  </data>
   <data name="TransitModeSubway" xml:space="preserve">
     <value>M&#233;tro</value>
+  </data>
+  <data name="TransitModePlane" xml:space="preserve">
+    <value>Avion</value>
   </data>
   <data name="SensorWaitingForData" xml:space="preserve">
     <value>En attente des donn&#233;es du capteur&#8230;</value>
@@ -585,6 +591,18 @@ Détails : {0}</value>
   </data>
   <data name="TransitCacheLoadFailed" xml:space="preserve">
     <value>Échec du chargement du cache.</value>
+  </data>
+  <data name="TransitSearchAirports" xml:space="preserve">
+    <value>Rechercher des aéroports</value>
+  </data>
+  <data name="TransitNoAirportsNearby" xml:space="preserve">
+    <value>Aucun aéroport à moins de 5 km.</value>
+  </data>
+  <data name="TransitFlightNumberPlaceholder" xml:space="preserve">
+    <value>Numéro de vol, p. ex. LH 400</value>
+  </data>
+  <data name="TransitFlightNumberHint" xml:space="preserve">
+    <value>Utilisez le numéro de vol de votre carte d’embarquement, p. ex. LH 400 ou 4U 1234</value>
   </data>
   <data name="MapPageTitle" xml:space="preserve">
     <value>Carte</value>

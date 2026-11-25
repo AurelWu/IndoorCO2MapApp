@@ -406,6 +406,8 @@ namespace IndoorCO2MapAppV2.Resources.Strings {
         internal static string MainMenuBlockedNoRoute {
             get { return ResourceManager.GetString("MainMenuBlockedNoRoute", resourceCulture); }
         }
+        internal static string MainMenuBlockedNoAirport { get { return ResourceManager.GetString("MainMenuBlockedNoAirport", resourceCulture); } }
+        internal static string MainMenuBlockedNoFlightNumber { get { return ResourceManager.GetString("MainMenuBlockedNoFlightNumber", resourceCulture); } }
         internal static string RadioYes { get { return ResourceManager.GetString("RadioYes", resourceCulture); } }
         internal static string RadioNo { get { return ResourceManager.GetString("RadioNo", resourceCulture); } }
         internal static string RadioNoData { get { return ResourceManager.GetString("RadioNoData", resourceCulture); } }
@@ -458,8 +460,8 @@ namespace IndoorCO2MapAppV2.Resources.Strings {
         internal static string TransitModeBus { get { return ResourceManager.GetString("TransitModeBus", resourceCulture); } }
         internal static string TransitModeTram { get { return ResourceManager.GetString("TransitModeTram", resourceCulture); } }
         internal static string TransitModeTrain { get { return ResourceManager.GetString("TransitModeTrain", resourceCulture); } }
-        internal static string TransitModeLightRail { get { return ResourceManager.GetString("TransitModeLightRail", resourceCulture); } }
         internal static string TransitModeSubway { get { return ResourceManager.GetString("TransitModeSubway", resourceCulture); } }
+        internal static string TransitModePlane { get { return ResourceManager.GetString("TransitModePlane", resourceCulture); } }
         internal static string SensorWaitingForData { get { return ResourceManager.GetString("SensorWaitingForData", resourceCulture); } }
         internal static string SmartHomeStep1 { get { return ResourceManager.GetString("SmartHomeStep1", resourceCulture); } }
         internal static string SmartHomeStep2 { get { return ResourceManager.GetString("SmartHomeStep2", resourceCulture); } }
@@ -535,6 +537,10 @@ namespace IndoorCO2MapAppV2.Resources.Strings {
         internal static string TransitSearchFailed { get { return ResourceManager.GetString("TransitSearchFailed", resourceCulture); } }
         internal static string TransitNoCachedStopsNearby { get { return ResourceManager.GetString("TransitNoCachedStopsNearby", resourceCulture); } }
         internal static string TransitCacheLoadFailed { get { return ResourceManager.GetString("TransitCacheLoadFailed", resourceCulture); } }
+        internal static string TransitSearchAirports { get { return ResourceManager.GetString("TransitSearchAirports", resourceCulture); } }
+        internal static string TransitNoAirportsNearby { get { return ResourceManager.GetString("TransitNoAirportsNearby", resourceCulture); } }
+        internal static string TransitFlightNumberPlaceholder { get { return ResourceManager.GetString("TransitFlightNumberPlaceholder", resourceCulture); } }
+        internal static string TransitFlightNumberHint { get { return ResourceManager.GetString("TransitFlightNumberHint", resourceCulture); } }
         internal static string MapPageTitle { get { return ResourceManager.GetString("MapPageTitle", resourceCulture); } }
         internal static string MapBackToHistory { get { return ResourceManager.GetString("MapBackToHistory", resourceCulture); } }
         internal static string MapReloadTiles { get { return ResourceManager.GetString("MapReloadTiles", resourceCulture); } }

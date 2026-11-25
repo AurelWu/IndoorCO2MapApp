@@ -193,6 +193,12 @@
   <data name="MainMenuBlockedNoRoute" xml:space="preserve">
     <value>路線が選択されていません</value>
   </data>
+  <data name="MainMenuBlockedNoAirport" xml:space="preserve">
+    <value>空港が選択されていません</value>
+  </data>
+  <data name="MainMenuBlockedNoFlightNumber" xml:space="preserve">
+    <value>有効な便名がありません</value>
+  </data>
   <data name="RadioYes" xml:space="preserve">
     <value>はい</value>
   </data>
@@ -349,11 +355,11 @@
   <data name="TransitModeTrain" xml:space="preserve">
     <value>電車</value>
   </data>
-  <data name="TransitModeLightRail" xml:space="preserve">
-    <value>ライトレール</value>
-  </data>
   <data name="TransitModeSubway" xml:space="preserve">
     <value>地下鉄</value>
+  </data>
+  <data name="TransitModePlane" xml:space="preserve">
+    <value>飛行機</value>
   </data>
   <data name="SensorWaitingForData" xml:space="preserve">
     <value>センサーのデータを待っています…</value>
@@ -585,6 +591,18 @@
   </data>
   <data name="TransitCacheLoadFailed" xml:space="preserve">
     <value>キャッシュの読み込みに失敗しました。</value>
+  </data>
+  <data name="TransitSearchAirports" xml:space="preserve">
+    <value>空港を検索</value>
+  </data>
+  <data name="TransitNoAirportsNearby" xml:space="preserve">
+    <value>5 km以内に空港がありません。</value>
+  </data>
+  <data name="TransitFlightNumberPlaceholder" xml:space="preserve">
+    <value>便名（例：LH 400）</value>
+  </data>
+  <data name="TransitFlightNumberHint" xml:space="preserve">
+    <value>搭乗券に記載の便名を入力してください（例：LH 400、4U 1234）</value>
   </data>
   <data name="MapPageTitle" xml:space="preserve">
     <value>地図</value>
