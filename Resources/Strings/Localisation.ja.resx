@@ -420,6 +420,15 @@
   <data name="DialogSubmitMeasurementMessage" xml:space="preserve">
     <value>この測定を送信しますか？</value>
   </data>
+  <data name="DialogNoDestinationTitle" xml:space="preserve">
+    <value>目的地が選択されていません</value>
+  </data>
+  <data name="DialogNoDestinationMessage" xml:space="preserve">
+    <value>降車地点（到着地）が選択されていません。目的地なしで送信しますか？この確認は設定でオフにできます。</value>
+  </data>
+  <data name="DialogSubmitAnyway" xml:space="preserve">
+    <value>このまま送信</value>
+  </data>
   <data name="DialogUploadFailedTitle" xml:space="preserve">
     <value>送信に失敗しました</value>
   </data>
@@ -507,6 +516,9 @@
   </data>
   <data name="SettingsShowChangeRoute" xml:space="preserve">
     <value>交通機関の測定中に「路線を変更」を表示</value>
+  </data>
+  <data name="SettingsConfirmNoDestination" xml:space="preserve">
+    <value>目的地なしで送信する前に確認する</value>
   </data>
   <data name="SettingsSectionRecording" xml:space="preserve">
     <value>測定</value>

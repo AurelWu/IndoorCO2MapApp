@@ -12,8 +12,8 @@ namespace IndoorCO2MapAppV2.Utility
 
         public static double GetDistanceInMeters(double lat1, double lon1, double lat2, double lon2)
         {
-            Console.WriteLine($"lat1: {lat1} | lat2: {lat2} | lon1: {lon1} | lon2: {lon2}");
-
+            // No logging here: this runs in loops (every airport, every route vertex), and a
+            // log line per call stalled the UI, badly so with a debugger attached.
             lat1 = ToRadians(lat1);
             lat2 = ToRadians(lat2);
             double dLat = lat2 - lat1;

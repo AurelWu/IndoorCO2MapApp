@@ -222,6 +222,15 @@ namespace IndoorCO2MapAppV2.PersistentData
             set => SetProperty(ref _showChangeRouteInRecording, value);
         }
 
+        // On by default, also for existing users (their saved settings lack the key, so the
+        // field default applies): submitting without a destination is usually an oversight.
+        private bool _confirmSubmitWithoutDestination = true;
+        public bool ConfirmSubmitWithoutDestination
+        {
+            get => _confirmSubmitWithoutDestination;
+            set => SetProperty(ref _confirmSubmitWithoutDestination, value);
+        }
+
         private string _language = "en";
         public string Language
         {

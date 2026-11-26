@@ -206,6 +206,12 @@ namespace IndoorCO2MapAppV2.ViewModels
             set { UserSettings.Instance.ShowChangeRouteInRecording = value; OnPropertyChanged(); }
         }
 
+        public bool ConfirmSubmitWithoutDestination
+        {
+            get => UserSettings.Instance.ConfirmSubmitWithoutDestination;
+            set { UserSettings.Instance.ConfirmSubmitWithoutDestination = value; OnPropertyChanged(); }
+        }
+
         /// <summary>
         /// Android only — the row is hidden elsewhere. Toggling mid-recording takes effect
         /// immediately rather than waiting for the next recording to start.

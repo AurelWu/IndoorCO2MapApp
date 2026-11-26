@@ -76,6 +76,7 @@
                 <Label Text="{x:Static t:Localisation.MainMenuModeTransit}" Style="{StaticResource SectionLabelStyle}" />
                 <c:LabeledSwitch Text="{x:Static t:Localisation.SettingsShowRoutePreview}" IsToggled="{Binding ShowRoutePreview}" />
                 <c:LabeledSwitch Text="{x:Static t:Localisation.SettingsShowChangeRoute}" IsToggled="{Binding ShowChangeRouteInRecording}" />
+                <c:LabeledSwitch Text="{x:Static t:Localisation.SettingsConfirmNoDestination}" IsToggled="{Binding ConfirmSubmitWithoutDestination}" />
             </VerticalStackLayout>
         </Border>
 

@@ -420,6 +420,15 @@
   <data name="DialogSubmitMeasurementMessage" xml:space="preserve">
     <value>Möchten Sie die Messung wirklich übermitteln?</value>
   </data>
+  <data name="DialogNoDestinationTitle" xml:space="preserve">
+    <value>Kein Ziel ausgewählt</value>
+  </data>
+  <data name="DialogNoDestinationMessage" xml:space="preserve">
+    <value>Sie haben nicht ausgewählt, wo Sie ausgestiegen sind. Ohne Ziel übermitteln? Diese Abfrage können Sie in den Einstellungen abschalten.</value>
+  </data>
+  <data name="DialogSubmitAnyway" xml:space="preserve">
+    <value>Trotzdem übermitteln</value>
+  </data>
   <data name="DialogUploadFailedTitle" xml:space="preserve">
     <value>Übermittlung fehlgeschlagen</value>
   </data>
@@ -507,6 +516,9 @@ Details: {0}</value>
   </data>
   <data name="SettingsShowChangeRoute" xml:space="preserve">
     <value>Option „Linie wechseln“ während der Transitaufnahme anzeigen</value>
+  </data>
+  <data name="SettingsConfirmNoDestination" xml:space="preserve">
+    <value>Vor dem Übermitteln ohne Ziel nachfragen</value>
   </data>
   <data name="SettingsSectionRecording" xml:space="preserve">
     <value>Aufnahme</value>

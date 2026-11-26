@@ -212,20 +212,45 @@ namespace IndoorCO2MapAppV2.ViewModels
             TransitRouteDisplayConverter.CurrentSearchLon = lon;
         }
 
+        /// <summary>
+        /// Shown under the airport picker: "no airports within 5 km" or a GPS problem. Separate
+        /// from <see cref="Status"/>, which the main page doesn't display.
+        /// </summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasAirportStatus))]
+        private string airportStatus = "";
+
+        public bool HasAirportStatus => !string.IsNullOrEmpty(AirportStatus);
+
         /// <summary>Fills <see cref="Airports"/> from the bundled list: no network needed.</summary>
         public async Task LoadAirportsAsync(double lat, double lon)
         {
-            await AirportDirectory.EnsureLoadedAsync();
-            var favKeys = UserSettings.Instance.FavouriteLocationKeys;
-            var list = AirportDirectory.FindNear(lat, lon);
+            IsSearching = true;
+            AirportStatus = "";
+            try
+            {
+                await AirportDirectory.EnsureLoadedAsync();
+                var favKeys = UserSettings.Instance.FavouriteLocationKeys;
+                // ~4,000 distance checks: off the UI thread.
+                var list = await Task.Run(() => AirportDirectory.FindNear(lat, lon));
 
-            Airports.Clear();
-            foreach (var a in list.Where(a => favKeys.Contains(a.FavouriteKey))
-                                  .Concat(list.Where(a => !favKeys.Contains(a.FavouriteKey))))
-                Airports.Add(a);
+                Airports.Clear();
+                foreach (var a in list.Where(a => favKeys.Contains(a.FavouriteKey))
+                                      .Concat(list.Where(a => !favKeys.Contains(a.FavouriteKey))))
+                    Airports.Add(a);
 
-            SelectedAirport = Airports.FirstOrDefault();
-            Status = Airports.Count == 0 ? Localisation.TransitNoAirportsNearby : "";
+                SelectedAirport = Airports.FirstOrDefault();
+                AirportStatus = Airports.Count == 0 ? Localisation.TransitNoAirportsNearby : "";
+            }
+            catch (Exception ex)
+            {
+                Logger.WriteToLog($"TransitSearchViewModel|LoadAirportsAsync failed: {ex.Message}");
+                AirportStatus = Localisation.TransitSearchFailed;
+            }
+            finally
+            {
+                IsSearching = false;
+            }
         }
 
         public async Task SearchTransitAsync(double lat, double lon, int searchRange, CancellationToken ct = default)

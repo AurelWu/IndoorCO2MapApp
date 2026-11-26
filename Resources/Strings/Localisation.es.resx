@@ -420,6 +420,15 @@
   <data name="DialogSubmitMeasurementMessage" xml:space="preserve">
     <value>¿Seguro que quieres enviar la medición?</value>
   </data>
+  <data name="DialogNoDestinationTitle" xml:space="preserve">
+    <value>Ningún destino seleccionado</value>
+  </data>
+  <data name="DialogNoDestinationMessage" xml:space="preserve">
+    <value>No has seleccionado dónde terminó tu trayecto. ¿Enviar sin destino? Puedes desactivar esta pregunta en Ajustes.</value>
+  </data>
+  <data name="DialogSubmitAnyway" xml:space="preserve">
+    <value>Enviar de todos modos</value>
+  </data>
   <data name="DialogUploadFailedTitle" xml:space="preserve">
     <value>Error al enviar</value>
   </data>
@@ -507,6 +516,9 @@ Detalles: {0}</value>
   </data>
   <data name="SettingsShowChangeRoute" xml:space="preserve">
     <value>Mostrar la opción «Cambiar de ruta» durante la medición en transporte</value>
+  </data>
+  <data name="SettingsConfirmNoDestination" xml:space="preserve">
+    <value>Preguntar antes de enviar sin destino</value>
   </data>
   <data name="SettingsSectionRecording" xml:space="preserve">
     <value>Medición</value>

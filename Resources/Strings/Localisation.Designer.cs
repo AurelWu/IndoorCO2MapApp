@@ -482,6 +482,9 @@ namespace IndoorCO2MapAppV2.Resources.Strings {
         internal static string DialogCancelMeasurementMessage { get { return ResourceManager.GetString("DialogCancelMeasurementMessage", resourceCulture); } }
         internal static string DialogSubmitMeasurementTitle { get { return ResourceManager.GetString("DialogSubmitMeasurementTitle", resourceCulture); } }
         internal static string DialogSubmitMeasurementMessage { get { return ResourceManager.GetString("DialogSubmitMeasurementMessage", resourceCulture); } }
+        internal static string DialogNoDestinationTitle { get { return ResourceManager.GetString("DialogNoDestinationTitle", resourceCulture); } }
+        internal static string DialogNoDestinationMessage { get { return ResourceManager.GetString("DialogNoDestinationMessage", resourceCulture); } }
+        internal static string DialogSubmitAnyway { get { return ResourceManager.GetString("DialogSubmitAnyway", resourceCulture); } }
         internal static string DialogUploadFailedTitle { get { return ResourceManager.GetString("DialogUploadFailedTitle", resourceCulture); } }
         internal static string DialogUploadFailedMessage { get { return ResourceManager.GetString("DialogUploadFailedMessage", resourceCulture); } }
         internal static string DialogUploadErrorMessage { get { return ResourceManager.GetString("DialogUploadErrorMessage", resourceCulture); } }
@@ -510,6 +513,7 @@ namespace IndoorCO2MapAppV2.Resources.Strings {
         internal static string SettingsShowDiscordButton { get { return ResourceManager.GetString("SettingsShowDiscordButton", resourceCulture); } }
         internal static string SettingsShowRoutePreview { get { return ResourceManager.GetString("SettingsShowRoutePreview", resourceCulture); } }
         internal static string SettingsShowChangeRoute { get { return ResourceManager.GetString("SettingsShowChangeRoute", resourceCulture); } }
+        internal static string SettingsConfirmNoDestination { get { return ResourceManager.GetString("SettingsConfirmNoDestination", resourceCulture); } }
         internal static string SettingsSectionRecording { get { return ResourceManager.GetString("SettingsSectionRecording", resourceCulture); } }
         internal static string SettingsConfirmBeforeSubmit { get { return ResourceManager.GetString("SettingsConfirmBeforeSubmit", resourceCulture); } }
         internal static string SettingsAllowStartWithoutSensorData { get { return ResourceManager.GetString("SettingsAllowStartWithoutSensorData", resourceCulture); } }

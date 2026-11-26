@@ -420,6 +420,15 @@
   <data name="DialogSubmitMeasurementMessage" xml:space="preserve">
     <value>Voulez-vous vraiment envoyer cette mesure ?</value>
   </data>
+  <data name="DialogNoDestinationTitle" xml:space="preserve">
+    <value>Aucune destination sélectionnée</value>
+  </data>
+  <data name="DialogNoDestinationMessage" xml:space="preserve">
+    <value>Vous n'avez pas indiqué où votre trajet s'est terminé. Envoyer sans destination ? Vous pouvez désactiver cette question dans les Paramètres.</value>
+  </data>
+  <data name="DialogSubmitAnyway" xml:space="preserve">
+    <value>Envoyer quand même</value>
+  </data>
   <data name="DialogUploadFailedTitle" xml:space="preserve">
     <value>Échec de l'envoi</value>
   </data>
@@ -507,6 +516,9 @@ Détails : {0}</value>
   </data>
   <data name="SettingsShowChangeRoute" xml:space="preserve">
     <value>Afficher l'option « Changer de ligne » pendant l'enregistrement</value>
+  </data>
+  <data name="SettingsConfirmNoDestination" xml:space="preserve">
+    <value>Demander avant l'envoi sans destination</value>
   </data>
   <data name="SettingsSectionRecording" xml:space="preserve">
     <value>Enregistrement</value>

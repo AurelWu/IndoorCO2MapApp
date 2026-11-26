@@ -797,6 +797,7 @@ namespace IndoorCO2MapAppV2.Pages
             if (!_mainPageViewModel.BuildingSearch.HasValidGPS)
             {
                 _mainPageViewModel.Transit.Status = Localisation.GpsNoValidDataYet;
+                _mainPageViewModel.Transit.AirportStatus = Localisation.GpsNoValidDataYet;
                 return;
             }
             double lat = _mainPageViewModel.BuildingSearch.Latitude!.Value;

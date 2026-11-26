@@ -662,7 +662,19 @@ namespace IndoorCO2MapAppV2.Pages
 
         private async Task SubmitRecordingAsync()
         {
-            if (UserSettings.Instance.ConfirmUpload)
+            var endpoint = EndpointPicker.SelectedItem as LocationData;
+
+            // A missing destination (stop or arrival airport) is usually an oversight. This
+            // question also confirms the upload, so the generic confirmation isn't asked too.
+            if (endpoint == null && UserSettings.Instance.ConfirmSubmitWithoutDestination)
+            {
+                bool submit = await DisplayAlertAsync(
+                    Localisation.DialogNoDestinationTitle,
+                    Localisation.DialogNoDestinationMessage,
+                    Localisation.DialogSubmitAnyway, Localisation.DialogCancel);
+                if (!submit) return;
+            }
+            else if (UserSettings.Instance.ConfirmUpload)
             {
                 bool answer = await DisplayAlertAsync(
                     Localisation.DialogSubmitMeasurementTitle,
@@ -682,7 +694,6 @@ namespace IndoorCO2MapAppV2.Pages
                 var rec = RecordingManager.Instance.ActiveRecording;
                 if (rec == null) return;
 
-                var endpoint = EndpointPicker.SelectedItem as LocationData;
                 string submissionId = Converter.GenerateSubmissionId();
                 var submission = TransitSubmissionData.FromRecording(
                     rec,

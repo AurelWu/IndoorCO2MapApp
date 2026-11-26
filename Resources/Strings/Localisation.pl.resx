@@ -420,6 +420,15 @@
   <data name="DialogSubmitMeasurementMessage" xml:space="preserve">
     <value>Czy na pewno chcesz wysłać pomiar?</value>
   </data>
+  <data name="DialogNoDestinationTitle" xml:space="preserve">
+    <value>Nie wybrano celu</value>
+  </data>
+  <data name="DialogNoDestinationMessage" xml:space="preserve">
+    <value>Nie wybrano, gdzie zakończyła się podróż. Wysłać bez celu? To pytanie możesz wyłączyć w Ustawieniach.</value>
+  </data>
+  <data name="DialogSubmitAnyway" xml:space="preserve">
+    <value>Wyślij mimo to</value>
+  </data>
   <data name="DialogUploadFailedTitle" xml:space="preserve">
     <value>Wysyłanie nie powiodło się</value>
   </data>
@@ -507,6 +516,9 @@ Szczegóły: {0}</value>
   </data>
   <data name="SettingsShowChangeRoute" xml:space="preserve">
     <value>Pokazuj opcję „Zmień linię” podczas pomiaru w komunikacji</value>
+  </data>
+  <data name="SettingsConfirmNoDestination" xml:space="preserve">
+    <value>Pytaj przed wysłaniem bez celu</value>
   </data>
   <data name="SettingsSectionRecording" xml:space="preserve">
     <value>Pomiar</value>

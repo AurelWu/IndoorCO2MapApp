@@ -479,6 +479,15 @@
   <data name="DialogSubmitMeasurementMessage" xml:space="preserve">
     <value>Are you sure you want to submit the measurement?</value>
   </data>
+  <data name="DialogNoDestinationTitle" xml:space="preserve">
+    <value>No destination selected</value>
+  </data>
+  <data name="DialogNoDestinationMessage" xml:space="preserve">
+    <value>You haven't selected where your trip ended. Submit without a destination? You can turn this question off in Settings.</value>
+  </data>
+  <data name="DialogSubmitAnyway" xml:space="preserve">
+    <value>Submit anyway</value>
+  </data>
   <data name="DialogUploadFailedTitle" xml:space="preserve">
     <value>Upload Failed</value>
   </data>
@@ -566,6 +575,9 @@ Details: {0}</value>
   </data>
   <data name="SettingsShowChangeRoute" xml:space="preserve">
     <value>Show 'Change Route' option during transit recording</value>
+  </data>
+  <data name="SettingsConfirmNoDestination" xml:space="preserve">
+    <value>Ask before submitting without destination</value>
   </data>
   <data name="SettingsSectionRecording" xml:space="preserve">
     <value>Recording</value>

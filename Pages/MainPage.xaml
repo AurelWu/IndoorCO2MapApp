@@ -320,14 +320,20 @@
                         </HorizontalStackLayout>
 
                         <!-- Airport picker (Plane mode) -->
-                        <Border IsVisible="{Binding Transit.IsFlightMode}"
-                                Stroke="{AppThemeBinding Light={StaticResource DividerColor}, Dark={StaticResource DividerColorDark}}"
-                                StrokeThickness="{OnPlatform iOS=2, Android=0}">
-                            <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
-                            <Picker ItemsSource="{Binding Transit.Airports}"
-                                    SelectedItem="{Binding Transit.SelectedAirport}"
-                                    ItemDisplayBinding="{Binding Converter={StaticResource LocationDisplayConverter}}" />
-                        </Border>
+                        <VerticalStackLayout IsVisible="{Binding Transit.IsFlightMode}" Spacing="4">
+                            <Border Stroke="{AppThemeBinding Light={StaticResource DividerColor}, Dark={StaticResource DividerColorDark}}"
+                                    StrokeThickness="{OnPlatform iOS=2, Android=0}">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="4"/></Border.StrokeShape>
+                                <Picker ItemsSource="{Binding Transit.Airports}"
+                                        SelectedItem="{Binding Transit.SelectedAirport}"
+                                        ItemDisplayBinding="{Binding Converter={StaticResource LocationDisplayConverter}}" />
+                            </Border>
+                            <!-- e.g. "No airports within 5 km." — otherwise an empty search looks like nothing happened -->
+                            <Label Text="{Binding Transit.AirportStatus}"
+                                   IsVisible="{Binding Transit.HasAirportStatus}"
+                                   Style="{StaticResource CaptionLabelStyle}"
+                                   FontSize="12" />
+                        </VerticalStackLayout>
 
                         <!-- Station picker -->
                         <Grid IsVisible="{Binding Transit.IsRouteMode}" ColumnDefinitions="*, Auto" VerticalOptions="Center" HorizontalOptions="Fill">
