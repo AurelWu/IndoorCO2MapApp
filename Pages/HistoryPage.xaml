@@ -74,6 +74,11 @@
                                        FontSize="12"
                                        IsVisible="{Binding HasContext}"
                                        Style="{StaticResource CaptionLabelStyle}" />
+                                <Label Text="{Binding NoteText}"
+                                       FontSize="12"
+                                       LineBreakMode="WordWrap"
+                                       IsVisible="{Binding HasNote}"
+                                       Style="{StaticResource CaptionLabelStyle}" />
                                 <controls:LineChartView
                                     Readings="{Binding PpmReadings}"
                                     HeightRequest="120"

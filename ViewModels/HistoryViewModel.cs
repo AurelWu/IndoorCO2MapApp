@@ -338,6 +338,8 @@ namespace IndoorCO2MapAppV2.ViewModels
         public string OsmId { get; }
         public bool HasOsmId { get; }
         public bool HasContext { get; }
+        public string NoteText { get; }
+        public bool HasNote { get; }
         public string TimeAgo => ToTimeAgo(DateTime);
 
         public static string ToTimeAgo(long unixMs)
@@ -381,11 +383,12 @@ namespace IndoorCO2MapAppV2.ViewModels
             else if (DoorWindowState == TriState.No) parts.Add(Localisation.ContextWindowsClosed);
             if (VentilationState == TriState.Yes) parts.Add(Localisation.ContextVentilated);
             else if (VentilationState == TriState.No) parts.Add(Localisation.ContextNotVentilated);
-            if (!string.IsNullOrWhiteSpace(CustomNotes))
-                parts.Add(CustomNotes.Length > 40 ? CustomNotes[..40] + "…" : CustomNotes);
 
             ContextSummary = string.Join(" · ", parts);
             HasContext = parts.Count > 0;
+            // The note gets its own wrapped label in the expanded card, in full: notes can be long.
+            NoteText = CustomNotes?.Trim() ?? "";
+            HasNote = NoteText.Length > 0;
             OsmId = NWRId.HasValue ? $"{NWRType} {NWRId}" : "";
             HasOsmId = NWRId.HasValue;
         }

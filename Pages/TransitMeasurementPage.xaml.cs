@@ -68,6 +68,7 @@ namespace IndoorCO2MapAppV2.Pages
 
             // Re-apply the note's Enter-key behaviour in case the setting changed meanwhile.
             NoteEditor.Handler?.UpdateValue(nameof(IEditor.Keyboard));
+            LargeNote.Close();
 
             RecordingManager.Instance.MeasurementDataUpdated -= OnMeasurementUpdated;
             RecordingManager.Instance.MeasurementDataUpdated += OnMeasurementUpdated;
@@ -636,9 +637,23 @@ namespace IndoorCO2MapAppV2.Pages
 
         protected override bool OnBackButtonPressed()
         {
-            _ = CancelMeasurementAsync();
+            // Back closes the large note editor first rather than offering to cancel the recording.
+            if (LargeNote.IsOpen)
+                LargeNote.Close();
+            else
+                _ = CancelMeasurementAsync();
             return true;
         }
+
+        private void OnExpandNoteClicked(object sender, EventArgs e)
+        {
+            NoteEditor.Unfocus();
+            LargeNote.Open(NoteEditor.Text);
+        }
+
+        // Mirrored into the inline field, whose TextChanged handler persists the note.
+        private void OnLargeNoteTextChanged(object? sender, TextChangedEventArgs e) =>
+            NoteEditor.Text = e.NewTextValue;
 
         private void OnSubmitRecordingClicked(object sender, EventArgs e)
         {

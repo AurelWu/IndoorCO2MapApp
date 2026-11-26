@@ -151,6 +151,12 @@
   <data name="RecordingCustomNotPlaceholderText" xml:space="preserve">
     <value>この測定についてのメモを追加…</value>
   </data>
+  <data name="RecordingNoteExpand" xml:space="preserve">
+    <value>拡大</value>
+  </data>
+  <data name="RecordingNoteDone" xml:space="preserve">
+    <value>完了</value>
+  </data>
   <data name="MainMenuButtonStartBuildingRecording" xml:space="preserve">
     <value>建物の測定を開始</value>
   </data>

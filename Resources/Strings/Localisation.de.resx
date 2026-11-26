@@ -151,6 +151,12 @@
   <data name="RecordingCustomNotPlaceholderText" xml:space="preserve">
     <value>Notiz zur Messung hinzuf&#252;gen...</value>
   </data>
+  <data name="RecordingNoteExpand" xml:space="preserve">
+    <value>Vergrößern</value>
+  </data>
+  <data name="RecordingNoteDone" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
   <data name="MainMenuButtonStartBuildingRecording" xml:space="preserve">
     <value>Geb&#228;udemessung starten</value>
   </data>

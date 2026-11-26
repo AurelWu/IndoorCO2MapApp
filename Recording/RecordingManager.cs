@@ -122,6 +122,7 @@ namespace IndoorCO2MapAppV2.Recording
             _timer = null;
 
             _snapshotGeneration++;
+            _snapshotWriteCts?.Cancel();
             NeedsTrimRestore = false;
             ActiveRecording = null;
             Preferences.Remove("RecordingState");
@@ -557,8 +558,26 @@ namespace IndoorCO2MapAppV2.Recording
                 ActiveRecording.VentilationState = ventilationState;
                 ActiveRecording.CustomNotes = customNote;
             }
-            var snap = CurrentSnapShot;
-            Task.Run(() => Preferences.Set("RecordingState", JsonSerializer.Serialize(snap)));
+
+            // Typing a note calls this on every keystroke, and each write serialises every
+            // reading so far — on a long flight a sizeable write per letter. The values above
+            // are live in memory at once (the 30 s measurement save picks them up too); the
+            // write itself waits for a pause in typing. Losing the last second of a note to a
+            // crash is acceptable.
+            _snapshotWriteCts?.Cancel();
+            var cts = _snapshotWriteCts = new CancellationTokenSource();
+            int gen = _snapshotGeneration;
+            Task.Run(async () =>
+            {
+                try { await Task.Delay(SnapshotWriteDelayMs, cts.Token); }
+                catch (OperationCanceledException) { return; }
+                // A stop or a new recording meanwhile: don't resurrect the old snapshot.
+                if (_snapshotGeneration != gen) return;
+                Preferences.Set("RecordingState", JsonSerializer.Serialize(CurrentSnapShot));
+            });
         }
+
+        private const int SnapshotWriteDelayMs = 1000;
+        private CancellationTokenSource? _snapshotWriteCts;
     }
 }

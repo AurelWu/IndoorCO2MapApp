@@ -248,6 +248,9 @@ namespace IndoorCO2MapAppV2.Resources.Strings {
                 return ResourceManager.GetString("RecordingCustomNotPlaceholderText", resourceCulture);
             }
         }
+
+        internal static string RecordingNoteExpand { get { return ResourceManager.GetString("RecordingNoteExpand", resourceCulture); } }
+        internal static string RecordingNoteDone { get { return ResourceManager.GetString("RecordingNoteDone", resourceCulture); } }
         
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Location:  ähnelt.

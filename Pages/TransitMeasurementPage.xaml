@@ -17,6 +17,7 @@
         </ResourceDictionary>
     </local:AppPage.Resources>
 
+    <Grid>
     <ScrollView>
     <VerticalStackLayout Padding="30" Spacing="25">
 
@@ -281,8 +282,23 @@
         <!-- Custom Note -->
         <Border Style="{StaticResource CardBorderStyle}">
             <VerticalStackLayout Spacing="10">
-                <Label Text="{x:Static t:Localisation.RecordingCustomNoteLabelText}"
-                       Style="{StaticResource SectionLabelStyle}" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{x:Static t:Localisation.RecordingCustomNoteLabelText}"
+                           Style="{StaticResource SectionLabelStyle}"
+                           VerticalOptions="Center" />
+                    <!-- Negative margin: a comfortable tap target without making the row taller -->
+                    <Button Grid.Column="1"
+                            Text="{x:Static t:Localisation.RecordingNoteExpand}"
+                            Clicked="OnExpandNoteClicked"
+                            BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                            FontSize="13"
+                            Padding="8,0"
+                            MinimumHeightRequest="0"
+                            HeightRequest="36"
+                            Margin="0,-10,-8,-10"
+                            VerticalOptions="Center" />
+                </Grid>
                 <controls:RecordingNoteEditor
                     x:Name="NoteEditor"
                     Placeholder="{x:Static t:Localisation.RecordingCustomNotPlaceholderText}"
@@ -306,5 +322,9 @@
 
     </VerticalStackLayout>
     </ScrollView>
+
+    <!-- Large note editor, over the page content while open -->
+    <controls:LargeNoteEditor x:Name="LargeNote" TextChanged="OnLargeNoteTextChanged" />
+    </Grid>
 
 </local:AppPage>

@@ -9,5 +9,13 @@ namespace IndoorCO2MapAppV2.Controls
     /// </summary>
     public class RecordingNoteEditor : Editor
     {
+        /// <summary>The backend rejects longer notes (a guard against vandalism, not a real limit).</summary>
+        public const int MaxNoteLength = 10_000;
+
+        public RecordingNoteEditor()
+        {
+            MaxLength = MaxNoteLength;
+            Keyboard = Keyboard.Text; // capitalises sentences on Android too (iOS already does)
+        }
     }
 }
