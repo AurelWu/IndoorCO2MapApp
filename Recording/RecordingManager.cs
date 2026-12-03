@@ -33,6 +33,8 @@ namespace IndoorCO2MapAppV2.Recording
 
         private volatile int _snapshotGeneration = 0;
 
+        private const int MaxHistoryMinutes = 480;
+
         bool inkBirdRecoveryDone = false;
 
         private RecordingManager() { }
@@ -183,7 +185,11 @@ namespace IndoorCO2MapAppV2.Recording
             // On failure Co2History keeps its previous contents, which may belong to an
             // earlier recording. Skipping the tick leaves the data collected so far
             // untouched; rebuilding from a stale buffer is what made the chart freeze.
-            if (!await _monitor.RefreshHistoryAsync((ushort)Math.Min(minutes, 480)))
+            // Readings since the start, not "the last N minutes": the last N slides whenever
+            // the sensor stores a reading, so the first point dropped out and came back every
+            // minute and the chart jumped. The 8-hour cap on what is read over Bluetooth stays.
+            long since = Math.Max(recording.RecordingStart, now - MaxHistoryMinutes * 60_000L);
+            if (!await _monitor.RefreshHistoryAsync((ushort)Math.Min(minutes, MaxHistoryMinutes), since))
             {
                 Logger.WriteToLog("ReadAndStoreLatestAsync| history read failed - keeping last good data");
                 return;

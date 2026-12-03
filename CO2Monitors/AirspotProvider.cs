@@ -345,10 +345,14 @@ internal sealed class AirspotProvider : BaseCO2MonitorProvider
     private static readonly byte[] CMD_CURRENT_PAGE = { 0xFF, 0xAA, 0x0B, 0x01, 0x00 };
     private static readonly byte[] CMD_SETTINGS_READ = { 0xFF, 0xAA, 0x08, 0x01, 0x01 };
 
+    // The device clock is set from the phone's local time, as seconds since 1970 in local
+    // time; history timestamps use that clock.
+    private static readonly DateTime LocalEpoch = new(1970, 1, 1, 0, 0, 0, DateTimeKind.Local);
+    private static uint ToDeviceSeconds(DateTime local) => (uint)(long)(local - LocalEpoch).TotalSeconds;
+
     private static byte[] CMD_SET_TIME()
     {
-        var epoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Local);
-        uint ts = (uint)(long)(DateTime.Now - epoch).TotalSeconds;
+        uint ts = ToDeviceSeconds(DateTime.Now);
         return new byte[]
         {
             0xFF, 0xAA, 0x04, 0x04,
@@ -488,10 +492,10 @@ internal sealed class AirspotProvider : BaseCO2MonitorProvider
 
     // ================= HISTORY COLLECTION =================
 
-    private async Task<ushort[]?> CollectHistoryAsync(ushort minutes)
+    private async Task<ushort[]?> CollectHistoryAsync(ushort minutes, uint? sinceDeviceSec)
     {
         if (!IsGattValid())
-            return BuildResult(minutes);
+            return BuildResult(minutes, sinceDeviceSec);
 
         _historyReadInProgress = true;
         try
@@ -536,7 +540,7 @@ internal sealed class AirspotProvider : BaseCO2MonitorProvider
                 _backfillDone = true;
                 Logger.WriteToLog($"CollectHistoryAsync|backfill complete, {_allEntries.Count} entries loaded", LogMode.Verbose);
 
-                return BuildResult(minutes);
+                return BuildResult(minutes, sinceDeviceSec);
             }
 
             // ── Subsequent calls: just poll current tracked page ──────────
@@ -544,7 +548,7 @@ internal sealed class AirspotProvider : BaseCO2MonitorProvider
             if (page == null)
             {
                 Logger.WriteToLog($"CollectHistoryAsync|failed to read page {_currentTrackedPage}, returning cached", LogMode.Verbose);
-                return BuildResult(minutes);
+                return BuildResult(minutes, sinceDeviceSec);
             }
 
             MergePageEntries(page);
@@ -568,7 +572,7 @@ internal sealed class AirspotProvider : BaseCO2MonitorProvider
                 }
             }
 
-            return BuildResult(minutes);
+            return BuildResult(minutes, sinceDeviceSec);
         }
         finally
         {
@@ -601,12 +605,27 @@ internal sealed class AirspotProvider : BaseCO2MonitorProvider
         }
     }
 
-    private ushort[] BuildResult(ushort minutes)
+    private ushort[] BuildResult(ushort minutes, uint? sinceDeviceSec)
     {
         lock (_entriesLock)
         {
             if (_allEntries.Count == 0)
                 return Array.Empty<ushort>();
+
+            if (sinceDeviceSec is uint since)
+            {
+                // Readings since the recording start, in whole minutes counted from the start,
+                // so the series only grows. "The last N minutes" slid with every new entry and
+                // the first point dropped out and came back.
+                var sinceStart = _allEntries
+                    .Where(kv => kv.Key >= since)
+                    .GroupBy(kv => (kv.Key - since) / 60)
+                    .OrderBy(g => g.Key)
+                    .Select(g => (ushort)Math.Clamp((int)g.Average(kv => kv.Value), 0, ushort.MaxValue))
+                    .ToArray();
+                Logger.WriteToLog($"BuildResult|{sinceStart.Length} minute-buckets since start (raw={_allEntries.Count})", LogMode.Verbose);
+                return sinceStart;
+            }
 
             // Bucket all raw entries into 1-minute windows and average each bucket.
             // At 5-sec interval: 12 readings → 1 averaged value per minute.
@@ -667,8 +686,9 @@ internal sealed class AirspotProvider : BaseCO2MonitorProvider
         }
     }
 
-    protected override async Task<ushort[]?> DoReadHistoryAsync(ushort minutes, int interval)
-        => await CollectHistoryAsync(minutes);
+    protected override async Task<ushort[]?> DoReadHistoryAsync(ushort minutes, int interval, long? sinceUnixMs)
+        => await CollectHistoryAsync(minutes,
+            sinceUnixMs is long ms ? ToDeviceSeconds(DateTimeOffset.FromUnixTimeMilliseconds(ms).LocalDateTime) : null);
 
     // ================= DISPOSE =================
 

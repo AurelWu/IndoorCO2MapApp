@@ -103,7 +103,7 @@ namespace IndoorCO2MapAppV2.CO2Monitors
         }
 
 
-        protected override async Task<ushort[]?> DoReadHistoryAsync(ushort startIndex, int sensorUpdateInterval)
+        protected override async Task<ushort[]?> DoReadHistoryAsync(ushort startIndex, int sensorUpdateInterval, long? sinceUnixMs)
         {
             if(assembledCO2History !=  null)
             {

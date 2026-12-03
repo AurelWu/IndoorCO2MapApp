@@ -12,7 +12,6 @@ using System.Threading.Tasks;
 
 namespace IndoorCO2MapAppV2.CO2Monitors
 {
-    //TODO => Add method to calculate StartIndex of History based on current time, device interval, and start of recording
     internal class AranetProvider : BaseCO2MonitorProvider
     {
         // UUIDs
@@ -208,9 +207,120 @@ namespace IndoorCO2MapAppV2.CO2Monitors
         }
 
         /// <summary>
+        /// Interval and age of the newest reading, from the live characteristic (f0cd3001):
+        /// co2, temperature, pressure, humidity, battery, status, interval (bytes 9–10),
+        /// seconds since the last reading (bytes 11–12). Null if unavailable.
+        /// </summary>
+        private async Task<(int IntervalSec, int AgoSec, long ReadAtMs)?> ReadTimingAsync()
+        {
+            if (_liveCharacteristic == null || !_liveCharacteristic.CanRead)
+                return null;
+
+            try
+            {
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+                long requestedAtMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                var result = await _liveCharacteristic.ReadAsync(cts.Token);
+                // The sensor answered somewhere during the read; the midpoint halves the error
+                // a slow Bluetooth round trip adds to the estimated time of the newest reading.
+                long readAtMs = (requestedAtMs + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) / 2;
+                var data = result.data;
+                if (result.resultCode == 2 || data == null || data.Length < 13)
+                    return null;
+
+                int interval = (data[10] << 8) | data[9];
+                int ago = (data[12] << 8) | data[11];
+                return interval > 0 ? (interval, ago, readAtMs) : null;
+            }
+            catch (Exception ex)
+            {
+                Logger.WriteToLog("AranetProvider|ReadTimingAsync failed: " + ex.Message, LogMode.Verbose);
+                return null;
+            }
+        }
+
+        // The first reading counted for the current recording start. Whether a reading taken
+        // within a second or so of the start belongs to the recording can't be told reliably
+        // ("ago" has whole-second resolution, plus Bluetooth latency), and no rounding rule
+        // fixes that: any fixed threshold on a wobbling estimate flips. So it is decided once
+        // and remembered; later reads count whole intervals from that reading, which tolerates
+        // ±half an interval of error. Persisted, so a reconnect (new provider instance) or an
+        // app restart with recording recovery reuses the decision instead of making it again.
+        private const string AnchorPreferenceKey = "AranetHistoryAnchor";
+        private long _anchorSinceMs = -1;
+        private long _anchorFirstReadingMs;
+
+        private bool TryLoadAnchor(long sinceMs)
+        {
+            if (_anchorSinceMs == sinceMs) return true;
+
+            var parts = Preferences.Get(AnchorPreferenceKey, "").Split('|');
+            if (parts.Length == 3
+                && long.TryParse(parts[0], out long since) && since == sinceMs
+                && parts[1] == ActiveDevice?.Id.ToString()
+                && long.TryParse(parts[2], out long firstReadingMs))
+            {
+                _anchorSinceMs = since;
+                _anchorFirstReadingMs = firstReadingMs;
+                return true;
+            }
+            return false;
+        }
+
+        private void SaveAnchor(long sinceMs, long firstReadingMs)
+        {
+            _anchorSinceMs = sinceMs;
+            _anchorFirstReadingMs = firstReadingMs;
+            Preferences.Set(AnchorPreferenceKey, $"{sinceMs}|{ActiveDevice?.Id}|{firstReadingMs}");
+        }
+
+        /// <summary>
+        /// How many of the newest readings were taken at or after <paramref name="sinceMs"/>,
+        /// together with the total it refers to. Null if the timing can't be read — the caller
+        /// then falls back to "the last N minutes".
+        /// </summary>
+        private async Task<(int Count, int Total)?> CountReadingsSinceAsync(long sinceMs)
+        {
+            for (int attempt = 0; attempt < 2; attempt++)
+            {
+                var before = await ReadTimingAsync();
+                if (before == null) return null;
+                int? total = await ReadTotalDataPointsAsync();
+                if (total == null) return null;
+                var after = await ReadTimingAsync();
+                if (after == null) return null;
+
+                // "Seconds since last reading" went down: the sensor stored a reading between
+                // the two timing reads, so the total may belong to either. Read again.
+                if (after.Value.AgoSec < before.Value.AgoSec) continue;
+
+                long intervalMs = after.Value.IntervalSec * 1000L;
+                long newestMs = after.Value.ReadAtMs - after.Value.AgoSec * 1000L;
+                if (total.Value == 0 || newestMs < sinceMs)
+                    return (0, total.Value);
+
+                int count;
+                if (TryLoadAnchor(sinceMs))
+                {
+                    count = (int)Math.Round((double)(newestMs - _anchorFirstReadingMs) / intervalMs) + 1;
+                }
+                else
+                {
+                    count = (int)((newestMs - sinceMs) / intervalMs) + 1;
+                    SaveAnchor(sinceMs, newestMs - (count - 1) * intervalMs);
+                }
+                count = Math.Clamp(count, 0, total.Value);
+
+                Logger.WriteToLog($"AranetProvider|since start: ago={after.Value.AgoSec}s interval={after.Value.IntervalSec}s total={total} count={count}", LogMode.Verbose);
+                return (count, total.Value);
+            }
+            return null;
+        }
+
+        /// <summary>
         /// Read CO2 history block from sensor. Returns null if anything goes wrong, returns empty array if the sensor returned data but data length is less than 10
         /// </summary>
-        protected override async Task<ushort[]?> DoReadHistoryAsync(ushort amountOfMinutes, int sensorUpdateInterval)
+        protected override async Task<ushort[]?> DoReadHistoryAsync(ushort amountOfMinutes, int sensorUpdateInterval, long? sinceUnixMs)
         {
             if (!await EnsureConnectionIsValidAsync())
                 return null;
@@ -225,31 +335,41 @@ namespace IndoorCO2MapAppV2.CO2Monitors
 
             try
             {
-                // 1. Read total number of data points
-                int? totalDataPoints = await ReadTotalDataPointsAsync();
-                if (totalDataPoints == null || totalDataPoints == 0)
-                    return [];
-
-                int elapsedIntervals = amountOfMinutes;
-                if ( sensorUpdateInterval== 120)
+                // 1. How many of the newest points to read, and the total they count back from.
+                //    Preferably the readings taken since the recording start: "the last N
+                //    minutes" slides whenever the sensor stores a reading, so its first point
+                //    dropped out and came back every minute.
+                int totalDataPoints;
+                int pointsToRead;
+                var sinceStart = sinceUnixMs is long since ? await CountReadingsSinceAsync(since) : null;
+                if (sinceStart != null)
                 {
-                    elapsedIntervals = elapsedIntervals / 2;
+                    (pointsToRead, totalDataPoints) = sinceStart.Value;
+                    if (pointsToRead == 0)
+                        return [];
                 }
-                else if (sensorUpdateInterval == 300)
+                else
                 {
-                    elapsedIntervals = elapsedIntervals / 5;
-                }
-                else if (sensorUpdateInterval == 600)
-                {
-                    elapsedIntervals = elapsedIntervals / 10;
+                    int? total = await ReadTotalDataPointsAsync();
+                    if (total == null || total == 0)
+                        return [];
+                    totalDataPoints = total.Value;
+
+                    int elapsedIntervals = amountOfMinutes;
+                    if (sensorUpdateInterval == 120)
+                        elapsedIntervals /= 2;
+                    else if (sensorUpdateInterval == 300)
+                        elapsedIntervals /= 5;
+                    else if (sensorUpdateInterval == 600)
+                        elapsedIntervals /= 10;
+                    pointsToRead = elapsedIntervals;
                 }
 
-
-                // 2. Determine start index (last N points)
-                int pointsToRead = elapsedIntervals; // currently using amountOfMinutes as "last N"
-                int startIndex = totalDataPoints.Value - pointsToRead;
-                if (startIndex < 0)
-                    startIndex = 0;
+                // 2. Start index of the last N points. Aranet numbers its history from 1, so
+                //    they are total-N+1 .. total.
+                int startIndex = totalDataPoints - pointsToRead + 1;
+                if (startIndex < 1)
+                    startIndex = 1;
 
                 Debug.WriteLine($"TotalDataPoints: {totalDataPoints}, StartIndex: {startIndex}, PointsToRead: {pointsToRead}");
 

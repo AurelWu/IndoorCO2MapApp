@@ -227,7 +227,8 @@ namespace IndoorCO2MapAppV2.CO2Monitors
         /// <see cref="Co2History"/> as current in that case — it still holds the last
         /// successful read, which may belong to an earlier recording.
         /// </summary>
-        public async Task<bool> RefreshHistoryAsync(ushort minutes)
+        /// <param name="sinceUnixMs">Recording start: see <see cref="BaseCO2MonitorProvider.ReadHistorySafeAsync"/>.</param>
+        public async Task<bool> RefreshHistoryAsync(ushort minutes, long? sinceUnixMs = null)
         {
             if (ActiveCO2MonitorProvider == null || SelectedDevice?.Device == null)
                 return false;
@@ -238,7 +239,8 @@ namespace IndoorCO2MapAppV2.CO2Monitors
                 if (ActiveCO2MonitorProvider == null) return false;
                 var hist = await ActiveCO2MonitorProvider.ReadHistorySafeAsync(
                     minutes,
-                    CO2MonitorManager.Instance.UpdateInterval);
+                    CO2MonitorManager.Instance.UpdateInterval,
+                    sinceUnixMs);
                 if (hist == null)
                     return false;
 

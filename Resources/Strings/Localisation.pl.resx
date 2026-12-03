@@ -704,7 +704,7 @@ Szczegóły: {0}</value>
     <value>Łącznie: {0:N0}</value>
   </data>
   <data name="HistoryLatest" xml:space="preserve">
-    <value>ostatnio: {0}</value>
+    <value>Najnowszy pomiar: {0}</value>
   </data>
   <data name="RecordingNoActive" xml:space="preserve">
     <value>[Brak pomiaru]</value>

@@ -125,14 +125,20 @@ public abstract class BaseCO2MonitorProvider : IAsyncDisposable
     protected abstract Task<int> DoReadUpdateIntervalAsync();
 
 
-    public async Task<ushort[]?> ReadHistorySafeAsync(ushort amountOfMinutes, int sensorUpdateInterval)
+    /// <param name="sinceUnixMs">
+    /// Recording start (UTC ms). Providers that know when each reading was taken return the
+    /// readings taken at or after it, so the series only grows. Without it, or for sensors
+    /// with no timing information, they return the last <paramref name="amountOfMinutes"/>,
+    /// whose first reading slides in and out as the sensor stores new ones.
+    /// </param>
+    public async Task<ushort[]?> ReadHistorySafeAsync(ushort amountOfMinutes, int sensorUpdateInterval, long? sinceUnixMs = null)
     {
         if (!await EnsureConnectionIsValidAsync())
             return null;
 
-        return await DoReadHistoryAsync(amountOfMinutes, sensorUpdateInterval);
+        return await DoReadHistoryAsync(amountOfMinutes, sensorUpdateInterval, sinceUnixMs);
     }
-    protected abstract Task<ushort[]?> DoReadHistoryAsync(ushort startIndex, int sensorUpdateInterval);
+    protected abstract Task<ushort[]?> DoReadHistoryAsync(ushort amountOfMinutes, int sensorUpdateInterval, long? sinceUnixMs);
 
     /// <summary>
     /// Tears the provider down and — crucially — actually closes the GATT connection.

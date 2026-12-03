@@ -100,7 +100,9 @@ namespace IndoorCO2MapAppV2.CO2Monitors
             }
         }
 
-        protected override async Task<ushort[]?> DoReadHistoryAsync(ushort amountOfMinutes, int sensorUpdateInterval)
+        // sinceUnixMs is ignored: the history carries no absolute time (only a counter), so
+        // this stays "the last N", whose first reading can slide as new ones are stored.
+        protected override async Task<ushort[]?> DoReadHistoryAsync(ushort amountOfMinutes, int sensorUpdateInterval, long? sinceUnixMs)
         {
             if (!IsGattValid()) return null;
 
